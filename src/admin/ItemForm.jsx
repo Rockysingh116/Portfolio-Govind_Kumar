@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Loader2, Upload, X, Plus, Save } from "lucide-react";
 import { uploadImage } from "./api.js";
 import { useToast } from "../components/Toast.jsx";
+import AIAssist from "./AIAssist.jsx";
 
 /** A single field renderer driven by the schema field definition. */
 function Field({ field, value, onChange, folder }) {
@@ -179,10 +180,46 @@ export default function ItemForm({ section, value, onChange, onSubmit, onCancel,
     >
       {section.fields.map((field) => (
         <div key={field.name}>
-          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-            {field.label}
-            {field.required && <span className="text-red-500"> *</span>}
-          </label>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <label className="block text-sm font-medium text-[var(--text)]">
+              {field.label}
+              {field.required && <span className="text-red-500"> *</span>}
+            </label>
+
+            {/* AI writing assistant for prose fields */}
+            {field.ai === "text" && (
+              <AIAssist
+                kind="text"
+                value={value[field.name]}
+                context={field.context}
+                onApply={(res) => set(field.name, res)}
+              />
+            )}
+
+            {/* AI tag suggestions for list fields */}
+            {field.ai === "suggest" && (
+              <AIAssist
+                kind="suggest"
+                sourceText={value[field.aiSource] || ""}
+                context={field.context}
+                onApply={(tags) => {
+                  const existing = Array.isArray(value[field.name])
+                    ? value[field.name]
+                    : [];
+                  // Merge, keeping existing order, no duplicates (case-insensitive).
+                  const seen = new Set(existing.map((t) => t.toLowerCase()));
+                  const merged = [...existing];
+                  for (const t of tags) {
+                    if (!seen.has(t.toLowerCase())) {
+                      merged.push(t);
+                      seen.add(t.toLowerCase());
+                    }
+                  }
+                  set(field.name, merged);
+                }}
+              />
+            )}
+          </div>
           <Field
             field={field}
             value={value[field.name]}

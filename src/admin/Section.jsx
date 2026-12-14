@@ -7,6 +7,8 @@ import {
   ArrowUp,
   ArrowDown,
   ImageOff,
+  ArrowLeft,
+  ChevronRight,
 } from "lucide-react";
 import { SECTION_BY_KEY, blankItem } from "./schema.js";
 import { listItems, createItem, updateItem, deleteItem, reorderItems } from "./api.js";
@@ -46,10 +48,30 @@ export default function Section({ sectionKey }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sectionKey]);
 
-  const startAdd = () =>
-    setEditing({ mode: "add", draft: blankItem(section) });
+  const startAdd = () => {
+    const draft = blankItem(section);
+    setEditing({ mode: "add", draft, original: JSON.stringify(draft) });
+  };
   const startEdit = (item) =>
-    setEditing({ mode: "edit", draft: { ...item }, id: item.id });
+    setEditing({
+      mode: "edit",
+      draft: { ...item },
+      id: item.id,
+      original: JSON.stringify(item),
+    });
+
+  // Close the editor, warning first if there are unsaved changes.
+  const closeEditor = () => {
+    const dirty =
+      editing && JSON.stringify(editing.draft) !== editing.original;
+    if (
+      dirty &&
+      !window.confirm("Discard unsaved changes?")
+    ) {
+      return;
+    }
+    setEditing(null);
+  };
 
   const save = async () => {
     setSaving(true);
@@ -104,21 +126,43 @@ export default function Section({ sectionKey }) {
 
   // --- Add / Edit form view ---
   if (editing) {
+    const singular = section.label.replace(/s$/, "");
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="mb-6 flex items-center justify-between">
+        {/* Back button */}
+        <button
+          onClick={closeEditor}
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+        >
+          <ArrowLeft size={16} /> Back to {section.label.toLowerCase()}
+        </button>
+
+        {/* Breadcrumb + title */}
+        <div className="mb-6">
+          <nav className="mb-1 flex items-center gap-1 text-xs text-[var(--text-muted)]">
+            <button
+              onClick={closeEditor}
+              className="transition-colors hover:text-[var(--accent)]"
+            >
+              {section.label}
+            </button>
+            <ChevronRight size={13} className="opacity-60" />
+            <span className="text-[var(--text)]">
+              {editing.mode === "add" ? "New" : "Edit"}
+            </span>
+          </nav>
           <h2 className="text-lg font-semibold text-[var(--text)]">
-            {editing.mode === "add" ? "Add" : "Edit"}{" "}
-            {section.label.replace(/s$/, "").toLowerCase()}
+            {editing.mode === "add" ? "Add" : "Edit"} {singular.toLowerCase()}
           </h2>
         </div>
+
         <div className="card rounded-2xl p-6">
           <ItemForm
             section={section}
             value={editing.draft}
             onChange={(draft) => setEditing((e) => ({ ...e, draft }))}
             onSubmit={save}
-            onCancel={() => setEditing(null)}
+            onCancel={closeEditor}
             saving={saving}
           />
         </div>
