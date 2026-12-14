@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Loader2, Save, Code2 } from "lucide-react";
 import { getSite, saveSite } from "./api.js";
 import { useToast } from "../components/Toast.jsx";
+import AIAssist from "./AIAssist.jsx";
 
 const input =
   "w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]";
@@ -149,7 +150,17 @@ export default function SiteInfo() {
                   onChange={(e) => setPersonal("brand", e.target.value)}
                 />
               </F>
-              <F label="Headline">
+              <F
+                label="Headline"
+                action={
+                  <AIAssist
+                    kind="text"
+                    value={personal.headline || ""}
+                    context="A punchy portfolio hero headline"
+                    onApply={(res) => setPersonal("headline", res)}
+                  />
+                }
+              >
                 <input
                   className={input}
                   value={personal.headline || ""}
@@ -163,7 +174,17 @@ export default function SiteInfo() {
                   onChange={(e) => setPersonal("statusPill", e.target.value)}
                 />
               </F>
-              <F label="Tagline">
+              <F
+                label="Tagline"
+                action={
+                  <AIAssist
+                    kind="text"
+                    value={personal.tagline || ""}
+                    context="A portfolio tagline / short professional bio"
+                    onApply={(res) => setPersonal("tagline", res)}
+                  />
+                }
+              >
                 <textarea
                   rows={3}
                   className={`${input} resize-y`}
@@ -296,12 +317,15 @@ function Group({ title, children }) {
   );
 }
 
-function F({ label, children }) {
+function F({ label, children, action }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">
-        {label}
-      </label>
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <label className="block text-sm font-medium text-[var(--text)]">
+          {label}
+        </label>
+        {action}
+      </div>
       {children}
     </div>
   );

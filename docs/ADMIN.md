@@ -70,6 +70,45 @@ VITE_SUPABASE_ANON_KEY
 `vercel.json` already rewrites all paths to `index.html` so `/admin`
 works on a hard refresh.
 
+### 6. (Optional) Enable the AI writing assistant
+
+The admin has an **AI** button on prose fields (descriptions, summaries,
+taglines…) and a **Suggest tags** button on tech/tag fields. It's powered
+by **Google Gemini** through a Supabase **Edge Function**, so the API key
+stays server-side and is never exposed in the browser. Only your logged-in
+admin account can call it.
+
+**a. Get a free Gemini API key** at
+[aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+
+**b. Install the Supabase CLI** (one time):
+<https://supabase.com/docs/guides/cli> — then log in and link your project:
+
+```bash
+supabase login
+supabase link --project-ref aoogmmzpxlqobanjywzi
+```
+
+**c. Set the key as a secret** (stored on Supabase, not in your repo):
+
+```bash
+supabase secrets set GEMINI_API_KEY=your-google-ai-key
+```
+
+**d. Deploy the function:**
+
+```bash
+supabase functions deploy ai-assist
+```
+
+That's it — reload `/admin` and the **AI** buttons will work. If the key
+isn't set, the buttons still appear but show a clear error when used; the
+rest of the admin is unaffected.
+
+> The function code is in [`supabase/functions/ai-assist/`](../supabase/functions/ai-assist/).
+> `SUPABASE_URL` and `SUPABASE_ANON_KEY` are injected automatically by the
+> platform — you only need to set `GEMINI_API_KEY`.
+
 ---
 
 ## Using the admin
@@ -86,6 +125,14 @@ works on a hard refresh.
 - **Site info** edits the one-off text (name, tagline, bio, socials).
   Simple fields have friendly inputs; **Raw JSON** exposes everything
   else (stats, skills, section images, expertise, quick facts, traits).
+- **Back navigation**: while adding/editing an item, a **Back** link and
+  breadcrumb return you to the list. If you have unsaved changes, it asks
+  before discarding.
+- **AI assistant** (if set up — see step 6): click the **AI** button on a
+  prose field to **Enhance**, **Generate**, or **Fix grammar** (with a tone
+  selector), or **Suggest tags** on tech/tag fields. The AI proposes a draft
+  in a preview — nothing changes until you click **Apply**, and you can
+  **Regenerate** for another take.
 - Changes are live on the public site on next refresh.
 
 ---
