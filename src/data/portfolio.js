@@ -25,7 +25,7 @@ export const personal = {
   email: "govindkumar.file116@gmail.com",
   phone: "+91 80849 56242",
   location: "Newtown, Kolkata, West Bengal, India",
-  resumeUrl: "/Govind_Kumar_Resume.docx",
+  resumeUrl: "/GOVIND_KUMAR.pdf",
   socials: {
     github: "https://github.com/Rockysingh116",
     linkedin: "https://linkedin.com/in/govindkumar116",

@@ -118,13 +118,13 @@ function AppInner() {
     {
       id: "resume",
       label: "Download resume",
-      hint: "DOCX",
+      hint: "PDF",
       icon: FileText,
       keywords: ["cv", "download"],
       perform: () => {
         const link = document.createElement("a");
         link.href = personal.resumeUrl;
-        link.download = "Govind_Kumar_Resume.docx";
+        link.download = "GOVIND_KUMAR.pdf";
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -223,7 +223,7 @@ function AppInner() {
 
               <a
                 href={personal.resumeUrl}
-                download="Govind_Kumar_Resume.docx"
+                download="GOVIND_KUMAR.pdf"
                 className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
               >
                 <FileText size={16} /> Resume
@@ -282,7 +282,7 @@ function AppInner() {
                 ))}
                 <a
                   href={personal.resumeUrl}
-                  download="Govind_Kumar_Resume.docx"
+                  download="GOVIND_KUMAR.pdf"
                   className="btn-primary mt-2 flex items-center justify-center gap-2 px-4 py-3"
                 >
                   <FileText size={18} /> Download Resume
