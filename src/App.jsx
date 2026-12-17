@@ -117,11 +117,18 @@ function AppInner() {
     })),
     {
       id: "resume",
-      label: "Open resume",
-      hint: "PDF",
+      label: "Download resume",
+      hint: "DOCX",
       icon: FileText,
       keywords: ["cv", "download"],
-      perform: () => window.open(personal.resumeUrl, "_blank", "noopener"),
+      perform: () => {
+        const link = document.createElement("a");
+        link.href = personal.resumeUrl;
+        link.download = "Govind_Kumar_Resume.docx";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      },
     },
     {
       id: "copy-email",
@@ -216,8 +223,7 @@ function AppInner() {
 
               <a
                 href={personal.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Govind_Kumar_Resume.docx"
                 className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
               >
                 <FileText size={16} /> Resume
@@ -276,8 +282,7 @@ function AppInner() {
                 ))}
                 <a
                   href={personal.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download="Govind_Kumar_Resume.docx"
                   className="btn-primary mt-2 flex items-center justify-center gap-2 px-4 py-3"
                 >
                   <FileText size={18} /> Download Resume

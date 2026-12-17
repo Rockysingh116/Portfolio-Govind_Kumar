@@ -123,8 +123,7 @@ const About = () => {
                 ))}
                 <a
                   href={personal.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download="Govind_Kumar_Resume.docx"
                   className="btn-secondary ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm"
                 >
                   <Download size={15} /> CV
