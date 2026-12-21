@@ -120,8 +120,7 @@ const Hero = () => {
             </a>
             <a
               href={personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="GOVIND_KUMAR.pdf"
               className="btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm"
             >
               <FileText size={16} /> Resume
