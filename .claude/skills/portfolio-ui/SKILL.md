@@ -81,7 +81,7 @@ Then in `src/App.jsx`:
 - House easing is `[0.22, 1, 0.36, 1]`, at roughly 0.5-0.6s.
 - Reduced motion is handled by `MotionConfig` in `App.jsx` and a media query in `index.css`. JS timers (`Carousel`) must check it themselves.
 - Reveals play once (`viewport={{ once: true }}`).
-- Signature motion: the hero word rows drift (CSS, stopped for reduced motion), screenshots emerge from their text layer, and `Preloader` plays once per session. Everything else is a single fade-up.
+- Hero: the name is large plain type between faint word rows. The owner disliked it boxed on a colored plate over moving words. Signature motion: the word rows drift (CSS, stopped for reduced motion), screenshots emerge from their text layer, and `Preloader` plays once per session. Everything else is a single fade-up.
 - Favicon `public/Logo.svg` is a vector "G"; the site itself uses the text wordmark in `Logo.jsx`.
 - The theme is stored under `theme-choice`, read in both `index.html` and `useTheme.js`.
 - Shared variants go in `motion/variants.js`, not in component files, to keep Fast Refresh working.
