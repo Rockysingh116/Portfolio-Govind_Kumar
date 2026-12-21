@@ -78,6 +78,7 @@ Then in `src/App.jsx`:
 - Reduced motion is handled by `MotionConfig` in `App.jsx` and a media query in `index.css`. JS timers (`TypingText`, `Carousel`) must check it themselves.
 - Reveals play once (`viewport={{ once: true }}`).
 - Hover lift: `card lift`. It uses the CSS `translate` property because Framer Motion owns `transform`.
+- Logo: `LogoMark.jsx` (site, loading screen) and `public/Logo.svg` (favicon) hold the same paths; change both, and regenerate `public/og-image.png`.
 - `FloatingShapes` is for the hero only; `SectionHeading` animates its own words, so pass it a plain string.
 - Shared variants go in `motion/variants.js`, not in component files, to keep Fast Refresh working.
 

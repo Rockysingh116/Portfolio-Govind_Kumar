@@ -71,7 +71,19 @@ const About = () => {
               variants={item}
               className="mb-6 max-w-[65ch] text-2xl font-medium leading-snug text-[var(--text)]"
             >
-              Great software is about people first, and code second.
+              Great software is about{" "}
+              <span className="relative isolate inline-block">
+                <motion.span
+                  aria-hidden
+                  className="absolute -inset-x-1 bottom-0 top-[45%] -z-10 origin-left rounded-sm bg-[var(--vivid-amber)] opacity-60 dark:opacity-30"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                />
+                people first
+              </span>
+              , and code second.
             </motion.p>
 
             {about.paragraphs.map((para, i) => (

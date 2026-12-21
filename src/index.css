@@ -110,6 +110,10 @@ h3 {
     sans-serif;
   text-wrap: balance;
 }
+.font-display {
+  font-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
+    sans-serif;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -179,6 +183,44 @@ h3 {
 /* Uses `translate`, not `transform`, so it never fights Framer Motion. */
 .lift:hover {
   translate: 0 -6px;
+}
+/* Lifted cards get an outline and a flat offset shadow in their tone. */
+.card.lift:hover,
+.dark .card.lift:hover {
+  border-color: var(--accent);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Logo: on hover the dot hops and the back tile slides out. */
+.logo-dot,
+.logo-back {
+  transition: translate 0.35s cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+.logo:hover .logo-dot {
+  translate: 1px -4px;
+}
+.logo:hover .logo-back {
+  translate: -2px 2px;
+}
+
+/* Scrolling skills band. The track holds two copies, so -50% loops cleanly. */
+@keyframes band {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.band-track {
+  animation: band 45s linear infinite;
+}
+.band:hover .band-track {
+  animation-play-state: paused;
+}
+
+/* Theme switch: useTheme animates the clip, so turn off the default fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 .card:hover {
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
@@ -264,8 +306,13 @@ h3 {
    REDUCED MOTION
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .lift:hover {
+  .lift:hover,
+  .logo:hover .logo-dot,
+  .logo:hover .logo-back {
     translate: none;
+  }
+  .band-track {
+    animation: none;
   }
   * {
     animation-duration: 0.01ms !important;

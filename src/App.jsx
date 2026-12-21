@@ -2,7 +2,6 @@ import React, { useState, lazy, Suspense } from "react";
 import {
   Github,
   Linkedin,
-  Mail,
   Menu,
   X,
   ArrowUp,
@@ -31,6 +30,8 @@ import {
 import Hero from "./components/Hero.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import Logo from "./components/Logo.jsx";
+import Footer from "./components/Footer.jsx";
+import SkillsBand from "./components/SkillsBand.jsx";
 import Preloader from "./components/Preloader.jsx";
 import SectionFallback from "./components/SectionFallback.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
@@ -95,7 +96,12 @@ function AppInner() {
   });
 
   React.useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 500);
+    const onScroll = () => {
+      // Hidden near the end, where the footer has its own "Back to top".
+      const left =
+        document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      setShowTop(window.scrollY > 500 && left > 300);
+    };
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -151,7 +157,7 @@ function AppInner() {
       label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
       icon: theme === "dark" ? Sun : Moon,
       keywords: ["theme", "dark", "light", "appearance"],
-      perform: toggleTheme,
+      perform: () => toggleTheme(),
     },
     {
       id: "github",
@@ -306,6 +312,7 @@ function AppInner() {
       {/* Main Content */}
       <main>
         <Hero />
+        <SkillsBand />
         {[
           About,
           Skills,
@@ -324,47 +331,7 @@ function AppInner() {
         ))}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border)] surface-subtle py-10">
-        <div className="wrap">
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <div className="flex flex-col items-center gap-2 md:items-start">
-              <Logo size={32} />
-              <p className="text-sm text-[var(--text-muted)]">
-                &copy; {new Date().getFullYear()} {personal.name}. All rights
-                reserved.
-              </p>
-            </div>
-            <div className="flex space-x-6">
-              <a
-                href={personal.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-              >
-                <Github size={22} />
-              </a>
-              <a
-                href={personal.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-              >
-                <Linkedin size={22} />
-              </a>
-              <a
-                href={`mailto:${personal.email}`}
-                aria-label="Email"
-                className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-              >
-                <Mail size={22} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer links={navLinks} onNavigate={scrollTo} />
 
       {/* Scroll to top */}
       <AnimatePresence>

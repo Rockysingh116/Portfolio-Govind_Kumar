@@ -1,13 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="GK logo">
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="#3446c8"/>
-  <g fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
-    <!-- G: open arc with a bar at mid-height reaching into the centre -->
-    <path d="M236 186
-             A80 80 0 1 0 236 326
-             L236 262
-             L190 262"/>
-    <!-- K -->
-    <path d="M300 160 L300 352"/>
-    <path d="M382 160 L302 256 L382 352"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="DevGovind logo">
+  <rect x="2" y="10" width="52" height="52" rx="14" fill="#ff7f5c"/>
+  <rect x="10" y="2" width="52" height="52" rx="14" fill="#3446c8"/>
+  <path d="M38.9 14.3 A14 14 0 1 0 50 28 H36" stroke="#ffffff" stroke-width="7"/>
+  <circle cx="47.2" cy="18.6" r="3.8" fill="#ffc145"/>
 </svg>
