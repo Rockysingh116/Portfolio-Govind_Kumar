@@ -51,36 +51,52 @@ const About = () => {
   const personal = site.personal ?? staticPersonal;
 
   return (
-    <section id="about" className="relative surface py-24">
-      <div className="container mx-auto px-4">
+    <section id="about" className="section surface-subtle">
+      <div className="wrap">
         <SectionHeading subtitle="The human behind the code — my story, my craft, and what drives me.">
           About
         </SectionHeading>
 
         <motion.div
           ref={ref}
-          className="grid grid-cols-1 gap-12 lg:grid-cols-[340px_1fr] lg:gap-16"
+          className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20"
           variants={container}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
         >
-          {/* ---------- Left: photo + info ---------- */}
-          <motion.div variants={item} className="space-y-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[var(--border)]">
-              <img
-                src={about.image}
-                alt={`${personal.name} — ${about.badgeRole}`}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover"
-              />
-              {about.available && (
-                <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-[var(--bg)]/90 px-3 py-1 text-xs font-medium text-[var(--text)] backdrop-blur">
-                  <span className="h-2 w-2 rounded-full bg-green-500" />
-                  Available for work
-                </div>
-              )}
-            </div>
+          {/* ---------- Story ---------- */}
+          <div>
+            <motion.p
+              variants={item}
+              className="mb-6 max-w-[65ch] text-2xl font-medium leading-snug text-[var(--text)]"
+            >
+              Great software is about people first, and code second.
+            </motion.p>
 
+            {about.paragraphs.map((para, i) => (
+              <motion.p
+                key={i}
+                className="mb-4 max-w-[65ch] text-pretty leading-relaxed text-[var(--text-muted)]"
+                variants={item}
+              >
+                {para}
+              </motion.p>
+            ))}
+
+            <motion.div className="mt-8 flex flex-wrap gap-2" variants={container}>
+              {about.traits.map((trait) => (
+                <motion.span
+                  key={trait}
+                  className="cursor-default rounded-full border border-[var(--border)] px-3.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  variants={item}
+                >
+                  {trait}
+                </motion.span>
+              ))}
+            </motion.div>
+          </div>
+
+          <motion.div variants={item}>
             {/* Quick facts */}
             <div className="card rounded-2xl p-5">
               <div className="space-y-4">
@@ -131,43 +147,11 @@ const About = () => {
               </div>
             </div>
           </motion.div>
-
-          {/* ---------- Right: story ---------- */}
-          <div>
-            <motion.p
-              variants={item}
-              className="mb-6 border-l-2 border-[var(--accent)] pl-4 text-xl font-medium leading-snug text-[var(--text)]"
-            >
-              Great software is about people first, and code second.
-            </motion.p>
-
-            {about.paragraphs.map((para, i) => (
-              <motion.p
-                key={i}
-                className="mb-4 leading-relaxed text-[var(--text-muted)]"
-                variants={item}
-              >
-                {para}
-              </motion.p>
-            ))}
-
-            <motion.div className="mt-8 flex flex-wrap gap-2" variants={container}>
-              {about.traits.map((trait) => (
-                <motion.span
-                  key={trait}
-                  className="cursor-default rounded-full border border-[var(--border)] px-3.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  variants={item}
-                >
-                  {trait}
-                </motion.span>
-              ))}
-            </motion.div>
-          </div>
         </motion.div>
 
         {/* ---------- Expertise ---------- */}
-        <div className="mt-24">
-          <h3 className="mb-10 text-xl font-semibold tracking-tight text-[var(--text)]">
+        <div className="mt-16 md:mt-20">
+          <h3 className="mb-8 text-2xl font-semibold tracking-tight text-[var(--text)]">
             What I bring to the table
           </h3>
           <motion.div

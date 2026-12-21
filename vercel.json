@@ -1,3 +1,6 @@
 {
+  "redirects": [
+    { "source": "/resume.pdf", "destination": "/GOVIND_KUMAR.pdf", "permanent": false }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

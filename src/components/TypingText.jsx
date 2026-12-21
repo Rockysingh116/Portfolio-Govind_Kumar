@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 /**
  * Cycles through `words`, typing and deleting each one with a blinking cursor.
  */
 const TypingText = ({ words, className = "" }) => {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (reduceMotion) return;
     const current = words[index % words.length];
     const atFullWord = text === current;
     const atEmpty = text === "";
@@ -33,7 +36,9 @@ const TypingText = ({ words, className = "" }) => {
     }, delay);
 
     return () => clearTimeout(timeout);
-  }, [text, deleting, index, words]);
+  }, [text, deleting, index, words, reduceMotion]);
+
+  if (reduceMotion) return <span className={className}>{words[0]}</span>;
 
   return (
     <span className={className}>

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Mail, Phone, MapPin, Send, Copy, Check } from "lucide-react";
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
 import SectionHeading from "./SectionHeading.jsx";
 import { useToast } from "./Toast.jsx";
@@ -35,7 +34,6 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending
   const [copied, setCopied] = useState(false);
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const toast = useToast();
 
   const { data: site } = useSiteContent();
@@ -137,70 +135,61 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative surface-subtle py-24"
+      className="section surface"
     >
-      <div className="container mx-auto px-4">
+      <div className="wrap">
         <SectionHeading
-          inView={inView}
           subtitle="Got an idea, a role, or just want to say hi? Let's turn it into something real — my inbox is always open."
         >
           Let&apos;s Build Together
         </SectionHeading>
 
         <motion.div
-          ref={ref}
-          className="mx-auto grid max-w-5xl grid-cols-1 gap-12 md:grid-cols-2"
+          className="card grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
         >
           {/* Contact info */}
-          <motion.div variants={itemVariants}>
-            <h3 className="mb-6 text-2xl font-semibold text-[var(--text)]">
+          <motion.div
+            variants={itemVariants}
+            className="border-b border-[var(--border)] bg-[var(--bg-subtle)] p-6 md:p-10 lg:border-b-0 lg:border-r"
+          >
+            <h3 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--text)]">
               Contact Information
             </h3>
-            <div className="space-y-4">
-              {contactInfo.map(({ Icon, text, href, copy }) => {
-                const content = (
-                  <motion.div
-                    className="flex items-center gap-4"
-                    whileHover={{ x: 8 }}
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                      <Icon size={20} />
-                    </span>
-                    <span className="text-[var(--text-muted)]">
+            <ul className="space-y-5">
+              {contactInfo.map(({ Icon, text, href, copy }) => (
+                <li key={text} className="flex items-center gap-3 text-sm sm:text-base">
+                  <Icon size={20} className="shrink-0 text-[var(--accent)]" />
+                  {href ? (
+                    <a
+                      href={href}
+                      className="min-w-0 break-words text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                    >
                       {text}
-                    </span>
-                    {copy && (
-                      <button
-                        type="button"
-                        onClick={(ev) => {
-                          ev.preventDefault();
-                          copyEmail();
-                        }}
-                        aria-label="Copy email address"
-                        className="ml-1 text-gray-400 transition-colors hover:text-[var(--accent)] dark:hover:text-[var(--accent)]"
-                      >
-                        {copied ? <Check size={16} /> : <Copy size={16} />}
-                      </button>
-                    )}
-                  </motion.div>
-                );
-                return href ? (
-                  <a key={text} href={href} className="block">
-                    {content}
-                  </a>
-                ) : (
-                  <div key={text}>{content}</div>
-                );
-              })}
-            </div>
+                    </a>
+                  ) : (
+                    <span className="text-[var(--text)]">{text}</span>
+                  )}
+                  {copy && (
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      aria-label="Copy email address"
+                      className="shrink-0 p-1 text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {copied ? <Check size={16} /> : <Copy size={16} />}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
           </motion.div>
 
           {/* Form */}
-          <motion.div variants={itemVariants}>
+          <motion.div variants={itemVariants} className="p-6 md:p-10">
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               {/* Honeypot — hidden from humans, catches bots */}
               <input
@@ -213,7 +202,7 @@ const Contact = () => {
               />
 
               <div>
-                <label htmlFor="name" className="mb-2 block text-[var(--text)]">
+                <label htmlFor="name" className="mb-2 block text-sm font-medium text-[var(--text)]">
                   Name
                 </label>
                 <input
@@ -229,7 +218,7 @@ const Contact = () => {
                 )}
               </div>
               <div>
-                <label htmlFor="email" className="mb-2 block text-[var(--text)]">
+                <label htmlFor="email" className="mb-2 block text-sm font-medium text-[var(--text)]">
                   Email
                 </label>
                 <input
@@ -245,12 +234,12 @@ const Contact = () => {
                 )}
               </div>
               <div>
-                <label htmlFor="message" className="mb-2 block text-[var(--text)]">
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-[var(--text)]">
                   Message
                 </label>
                 <textarea
                   id="message"
-                  rows={4}
+                  rows={5}
                   value={formState.message}
                   onChange={handleChange}
                   className={inputClass("message")}
@@ -264,13 +253,12 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex w-full items-center justify-center gap-2 btn-primary py-3  disabled:cursor-not-allowed disabled:opacity-70"
-                whileHover={{ scale: status === "sending" ? 1 : 1.02 }}
+                className="btn-primary flex w-full items-center justify-center gap-2 px-8 py-3 sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
                 whileTap={{ scale: 0.98 }}
               >
                 {status === "sending" ? (
                   <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     Sending...
                   </>
                 ) : (

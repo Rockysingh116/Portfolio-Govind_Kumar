@@ -75,17 +75,17 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 40, scale: 0.9 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto flex items-start gap-3 rounded-xl border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur-md dark:border-white/10 /95"
+                className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-lg"
                 role="status"
               >
                 <Icon size={20} className={`mt-0.5 shrink-0 ${ACCENT[type]}`} />
-                <p className="flex-1 text-sm text-gray-800 dark:text-gray-100">
+                <p className="flex-1 text-sm text-[var(--text)]">
                   {message}
                 </p>
                 <button
                   onClick={() => remove(id)}
                   aria-label="Dismiss notification"
-                  className="text-gray-400 transition-colors hover:text-gray-700 dark:hover:text-gray-200"
+                  className="text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
                 >
                   <X size={16} />
                 </button>

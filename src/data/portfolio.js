@@ -26,6 +26,8 @@ export const personal = {
   phone: "+91 80849 56242",
   location: "Newtown, Kolkata, West Bengal, India",
   resumeUrl: "/GOVIND_KUMAR.pdf",
+  // Hero portrait. Replace public/profile.jpg to change it.
+  photo: "/profile.jpg",
   socials: {
     github: "https://github.com/Rockysingh116",
     linkedin: "https://linkedin.com/in/govindkumar116",

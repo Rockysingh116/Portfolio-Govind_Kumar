@@ -5,7 +5,7 @@ import { groupVariants, itemVariants } from "./variants.js";
 /**
  * Staggered scroll-reveal container. Wrap a grid/list in <RevealGroup>
  * and render each child as <RevealItem> to have them cascade in.
- * Re-plays whenever it re-enters the viewport (once=false by default).
+ * Plays once by default; pass once={false} to replay on re-entry.
  */
 export const RevealGroup = ({
   children,
@@ -13,7 +13,7 @@ export const RevealGroup = ({
   stagger = 0.1,
   delayChildren = 0,
   amount = 0.2,
-  once = false,
+  once = true,
   as = "div",
   ...rest
 }) => {

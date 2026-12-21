@@ -20,7 +20,13 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 
 import Hero from "./components/Hero.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
@@ -76,7 +82,10 @@ function AppInner() {
   const [showTop, setShowTop] = useState(false);
   const toast = useToast();
 
-  const activeSection = useActiveSection(navLinks.map((l) => l.id));
+  const activeSection = useActiveSection([
+    "hero",
+    ...navLinks.map((l) => l.id),
+  ]);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -175,8 +184,8 @@ function AppInner() {
       />
 
       {/* Navigation */}
-      <nav className="fixed z-50 w-full border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-        <div className="container mx-auto px-4 py-4">
+      <nav className="fixed z-50 w-full border-b border-[var(--border)] glass">
+        <div className="wrap py-4">
           <div className="flex items-center justify-between">
             <button
               onClick={() => scrollTo("hero")}
@@ -186,7 +195,7 @@ function AppInner() {
             </button>
 
             {/* Desktop links */}
-            <div className="hidden items-center space-x-6 md:flex">
+            <div className="hidden items-center space-x-6 xl:flex">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
@@ -232,7 +241,7 @@ function AppInner() {
             </div>
 
             {/* Mobile controls */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 xl:hidden">
               <button
                 onClick={() =>
                   window.dispatchEvent(
@@ -264,9 +273,9 @@ function AppInner() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] md:hidden"
+              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] xl:hidden"
             >
-              <div className="container mx-auto flex flex-col px-4 py-4">
+              <div className="wrap flex flex-col py-4">
                 {navLinks.map((link) => (
                   <button
                     key={link.id}
@@ -316,7 +325,7 @@ function AppInner() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--border)] surface-subtle py-10">
-        <div className="container mx-auto px-4">
+        <div className="wrap">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex flex-col items-center gap-2 md:items-start">
               <Logo size={32} />
@@ -365,7 +374,7 @@ function AppInner() {
             exit={{ opacity: 0, scale: 0.5 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll to top"
-            className="btn-primary fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
+            className="btn-primary fixed bottom-6 right-6 z-50 hidden xl:flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
           >
             <ArrowUp size={20} />
           </motion.button>
@@ -377,9 +386,12 @@ function AppInner() {
 
 function App() {
   return (
-    <ToastProvider>
-      <AppInner />
-    </ToastProvider>
+    // "user" makes Framer Motion honour the OS reduced-motion setting.
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <AppInner />
+      </ToastProvider>
+    </MotionConfig>
   );
 }
 

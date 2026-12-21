@@ -54,7 +54,7 @@ const ProjectModal = ({ project, onClose }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.96 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-white/10 "
+            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
           >
             {/* Header image */}
             <div className="relative h-52 shrink-0 overflow-hidden">
@@ -131,18 +131,18 @@ const ProjectModal = ({ project, onClose }) => {
               {/* Highlights */}
               {project.highlights?.length > 0 && (
                 <div>
-                  <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <h4 className="mb-3 text-sm font-semibold text-[var(--text)]">
                     Highlights
                   </h4>
                   <ul className="space-y-2">
                     {project.highlights.map((h) => (
                       <li
                         key={h}
-                        className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300"
+                        className="flex items-start gap-2 text-sm text-[var(--text-muted)]"
                       >
                         <CheckCircle2
                           size={16}
-                          className="mt-0.5 shrink-0 text-green-500"
+                          className="mt-0.5 shrink-0 text-[var(--accent)]"
                         />
                         {h}
                       </li>
@@ -153,7 +153,7 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
 
             {/* Footer actions */}
-            <div className="flex shrink-0 items-center gap-3 border-t border-gray-100 p-5 dark:border-white/10">
+            <div className="flex shrink-0 items-center gap-3 border-t border-[var(--border)] p-5">
               {project.liveLink ? (
                 <a
                   href={project.liveLink}
@@ -169,13 +169,13 @@ const ProjectModal = ({ project, onClose }) => {
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-300 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-400 dark:border-white/10 dark:text-gray-200"
+                  className="flex flex-1 items-center justify-center gap-2 btn-secondary py-2.5 text-sm"
                 >
                   <Github size={16} /> View Code
                 </a>
               ) : null}
               {!project.liveLink && !project.githubLink && (
-                <span className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gray-100 py-2.5 text-sm font-medium text-gray-500  dark:text-gray-400">
+                <span className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--bg-subtle)] py-2.5 text-sm font-medium text-[var(--text-muted)]">
                   <Lock size={14} /> Proprietary / under NDA
                 </span>
               )}

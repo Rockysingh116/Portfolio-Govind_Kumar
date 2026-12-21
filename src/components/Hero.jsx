@@ -6,6 +6,7 @@ import { useInView } from "react-intersection-observer";
 import TypingText from "./TypingText.jsx";
 import { useCountUp } from "../hooks/useCountUp.js";
 import {
+  about as staticAbout,
   personal as staticPersonal,
   stats as staticStats,
 } from "../data/portfolio.js";
@@ -38,25 +39,18 @@ const Hero = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const { data: site } = useSiteContent();
   const personal = site.personal ?? staticPersonal;
+  const about = site.about ?? staticAbout;
+  const photo = personal.photo ?? staticPersonal.photo;
   const stats = site.stats ?? staticStats;
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden surface pt-16"
+      className="relative flex items-center lg:min-h-screen surface pt-16"
     >
-      {/* One very subtle radial tint — nothing busy. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%)",
-        }}
-      />
-
-      <div className="container relative mx-auto px-4 py-20">
-        <div className="mx-auto max-w-3xl">
+      <div className="wrap pb-16 pt-12 md:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-20">
+          <div>
           {/* Availability line */}
           <motion.div
             custom={0}
@@ -78,7 +72,7 @@ const Hero = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="text-4xl font-semibold leading-[1.1] tracking-tight text-[var(--text)] sm:text-5xl md:text-6xl"
+            className="text-5xl font-semibold leading-[1.02] tracking-tight text-[var(--text)] sm:text-6xl md:text-7xl"
           >
             {personal.name}
           </motion.h1>
@@ -88,7 +82,7 @@ const Hero = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-3 text-2xl font-medium text-[var(--accent)] sm:text-3xl"
+            className="mt-4 min-h-[1.4em] text-xl font-medium text-[var(--accent)] sm:text-3xl"
           >
             <TypingText words={personal.roles} />
           </motion.div>
@@ -99,7 +93,7 @@ const Hero = () => {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]"
+            className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-[var(--text-muted)]"
           >
             {personal.tagline}
           </motion.p>
@@ -127,7 +121,7 @@ const Hero = () => {
             </a>
 
             {/* Socials */}
-            <div className="ml-1 flex items-center gap-1">
+            <div className="flex items-center gap-1">
               {[
                 { href: personal.socials.github, Icon: Github, label: "GitHub" },
                 { href: personal.socials.linkedin, Icon: Linkedin, label: "LinkedIn" },
@@ -147,20 +141,49 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Stats — plain, aligned, no boxes */}
-          <motion.div
-            ref={ref}
-            custom={5}
+          </div>
+
+          {/* Portrait */}
+          <motion.figure
+            custom={3}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-16 grid max-w-2xl grid-cols-2 gap-8 border-t border-[var(--border)] pt-8 sm:grid-cols-4"
+            className="card w-full max-w-[380px] overflow-hidden rounded-2xl"
           >
-            {stats.map((stat) => (
-              <StatItem key={stat.label} stat={stat} start={inView} />
-            ))}
-          </motion.div>
+            <img
+              src={photo}
+              alt={personal.name}
+              width={460}
+              height={460}
+              className="aspect-square w-full object-cover"
+            />
+            <figcaption className="flex items-center justify-between gap-4 px-5 py-4 text-sm">
+              <span className="font-medium text-[var(--text)]">
+                {about.badgeRole}
+              </span>
+              {about.available && (
+                <span className="text-[var(--text-muted)]">
+                  Available for work
+                </span>
+              )}
+            </figcaption>
+          </motion.figure>
         </div>
+
+        {/* Stats */}
+        <motion.div
+          ref={ref}
+          custom={5}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="mt-14 grid grid-cols-2 gap-8 border-t border-[var(--border)] pt-8 sm:grid-cols-4"
+        >
+          {stats.map((stat) => (
+            <StatItem key={stat.label} stat={stat} start={inView} />
+          ))}
+        </motion.div>
       </div>
     </section>
   );

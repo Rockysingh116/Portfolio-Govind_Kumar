@@ -68,7 +68,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen surface">
       {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] glass">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
             <button

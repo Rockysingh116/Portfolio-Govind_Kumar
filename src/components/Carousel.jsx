@@ -127,9 +127,9 @@ const Carousel = ({
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative outline-none"
+      className="relative rounded-2xl"
     >
-      <div className="overflow-hidden px-1 py-1">
+      <div className="-m-1 overflow-hidden p-1">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={index}
@@ -165,27 +165,8 @@ const Carousel = ({
       </div>
 
       {!single && (
-        <>
-          {/* Arrows */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 right-0 hidden items-center justify-between sm:flex">
-            <button
-              onClick={prev}
-              aria-label="Previous slide"
-              className="pointer-events-auto -ml-2 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] shadow-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] lg:-ml-5"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              onClick={next}
-              aria-label="Next slide"
-              className="pointer-events-auto -mr-2 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] shadow-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] lg:-mr-5"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-
-          {/* Dots */}
-          <div className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-8 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-2">
             {Array.from({ length: pageCount }).map((_, i) => (
               <button
                 key={i}
@@ -200,7 +181,22 @@ const Carousel = ({
               />
             ))}
           </div>
-        </>
+          <div className="flex gap-2">
+            {[
+              { onClick: prev, label: "Previous slide", Icon: ChevronLeft },
+              { onClick: next, label: "Next slide", Icon: ChevronRight },
+            ].map(({ onClick, label, Icon }) => (
+              <button
+                key={label}
+                onClick={onClick}
+                aria-label={label}
+                className="btn-secondary flex h-11 w-11 items-center justify-center"
+              >
+                <Icon size={20} />
+              </button>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

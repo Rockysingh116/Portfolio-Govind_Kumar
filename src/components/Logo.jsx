@@ -2,8 +2,7 @@ import React from "react";
 import { personal } from "../data/portfolio.js";
 
 /**
- * Brand logo: a gradient "GK" monogram mark next to the brand name.
- * Uses a unique gradient id so multiple instances never clash.
+ * Brand logo: a "GK" monogram mark next to the brand name.
  */
 const Logo = ({ showName = true, size = 36 }) => (
   <span className="flex items-center gap-2.5">
@@ -15,16 +14,10 @@ const Logo = ({ showName = true, size = 36 }) => (
       aria-label={`${personal.brand} logo`}
       className="flex-shrink-0"
     >
-      <defs>
-        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4f46e5" />
-          <stop offset="1" stopColor="#9333ea" />
-        </linearGradient>
-      </defs>
-      <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#logoGrad)" />
+      <rect x="16" y="16" width="480" height="480" rx="112" fill="var(--accent)" />
       <g
         fill="none"
-        stroke="#ffffff"
+        stroke="var(--on-accent)"
         strokeWidth="34"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -35,7 +28,7 @@ const Logo = ({ showName = true, size = 36 }) => (
       </g>
     </svg>
     {showName && (
-      <span className="text-xl font-bold gradient-text">{`{${personal.brand}}`}</span>
+      <span className="text-xl font-semibold tracking-tight text-[var(--text)]">{`{${personal.brand}}`}</span>
     )}
   </span>
 );

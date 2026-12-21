@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 import {
   Star,
   GitFork,
@@ -22,7 +21,7 @@ const describeRepo = (repo) =>
   repoDescriptions[repo.name] ||
   "A project I built — click through to explore the code.";
 
-// Small dot colors for common languages (falls back to indigo).
+// Small dot colors for common languages (falls back to the accent).
 const LANG_COLOR = {
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",
@@ -43,18 +42,15 @@ const cardVariants = {
   }),
 };
 
-const StatPill = ({ Icon, label, value }) => (
-  <div className="card flex items-center gap-2 rounded-xl px-4 py-3">
-    <Icon size={18} className="text-[var(--accent)] dark:text-[var(--accent)]" />
-    <span className="text-lg font-bold text-[var(--text)]">
-      {value}
-    </span>
+const Stat = ({ Icon, label, value }) => (
+  <div className="flex items-center gap-2">
+    <Icon size={18} className="text-[var(--accent)]" />
+    <span className="text-lg font-semibold text-[var(--text)]">{value}</span>
     <span className="text-sm text-[var(--text-muted)]">{label}</span>
   </div>
 );
 
 const GitHubActivity = () => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const { profile, repos, totalStars, loading, error } = useGitHub(
     personal.githubUsername,
     { topN: 6 }
@@ -63,20 +59,19 @@ const GitHubActivity = () => {
   return (
     <section
       id="github"
-      className="relative surface py-24"
+      className="section surface-subtle"
     >
-      <div className="container mx-auto px-4">
+      <div className="wrap">
         <SectionHeading
-          inView={inView}
           subtitle="Live from GitHub — my public repositories and open-source activity, straight from the source."
         >
           Building in the Open
         </SectionHeading>
 
-        <div ref={ref} className="mx-auto max-w-5xl">
+        <div>
           {/* Error state — still show a link to the profile */}
           {error && (
-            <div className="mx-auto flex max-w-md flex-col items-center gap-3 card rounded-xl p-8 text-center">
+            <div className="card flex flex-col items-start gap-3 rounded-2xl p-8">
               <AlertCircle className="text-amber-500" size={28} />
               <p className="text-[var(--text-muted)]">{error}</p>
               <a
@@ -93,7 +88,7 @@ const GitHubActivity = () => {
           {/* Loading skeletons */}
           {loading && !error && (
             <>
-              <div className="mb-8 flex flex-wrap justify-center gap-4">
+              <div className="mb-6 flex flex-wrap gap-4">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <div
                     key={i}
@@ -115,59 +110,40 @@ const GitHubActivity = () => {
           {/* Loaded */}
           {!loading && !error && profile && (
             <>
-              {/* Profile header with real GitHub avatar */}
-              <motion.a
-                href={profile.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card mx-auto mb-8 flex max-w-md items-center gap-4 rounded-2xl p-5"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                whileHover={{ y: -4 }}
-              >
-                <img
-                  src={profile.avatar}
-                  alt={`${profile.name || profile.login} on GitHub`}
-                  loading="lazy"
-                  className="h-16 w-16 rounded-full ring-2 ring-[var(--border)]"
-                />
-                <div className="min-w-0">
-                  <p className="truncate font-semibold text-[var(--text)]">
-                    {profile.name || profile.login}
-                  </p>
-                  <p className="truncate text-sm text-[var(--accent)]">
-                    @{profile.login}
-                  </p>
-                  {profile.bio && (
-                    <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-muted)]">
-                      {profile.bio}
-                    </p>
-                  )}
+              {/* Profile and stats */}
+              <div className="card mb-6 flex flex-col gap-6 rounded-2xl p-6 md:flex-row md:items-center md:justify-between">
+                <a
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-w-0 items-center gap-4"
+                >
+                  <img
+                    src={profile.avatar}
+                    alt=""
+                    loading="lazy"
+                    className="h-14 w-14 rounded-full"
+                  />
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold text-[var(--text)]">
+                      {profile.name || profile.login}
+                    </span>
+                    <span className="block truncate text-sm text-[var(--accent)]">
+                      @{profile.login}
+                    </span>
+                    {profile.bio && (
+                      <span className="block truncate text-sm text-[var(--text-muted)]">
+                        {profile.bio}
+                      </span>
+                    )}
+                  </span>
+                </a>
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Stat Icon={BookMarked} label="repos" value={profile.publicRepos} />
+                  <Stat Icon={Star} label="stars" value={totalStars} />
+                  <Stat Icon={Users} label="followers" value={profile.followers} />
                 </div>
-              </motion.a>
-
-              {/* Stat row */}
-              <motion.div
-                className="mb-10 flex flex-wrap items-center justify-center gap-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <StatPill
-                  Icon={BookMarked}
-                  label="repos"
-                  value={profile.publicRepos}
-                />
-                <StatPill Icon={Star} label="stars" value={totalStars} />
-                <StatPill
-                  Icon={Users}
-                  label="followers"
-                  value={profile.followers}
-                />
-              </motion.div>
+              </div>
 
               {/* Top repos */}
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -182,8 +158,7 @@ const GitHubActivity = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    whileHover={{ y: -6 }}
-                    className="card group flex flex-col rounded-xl p-5"
+                    className="card group flex flex-col rounded-2xl p-6"
                   >
                     <div className="mb-2 flex items-start justify-between gap-2">
                       <h3 className="flex items-center gap-2 font-semibold text-[var(--text)]">
@@ -210,7 +185,7 @@ const GitHubActivity = () => {
                             className="h-2.5 w-2.5 rounded-full"
                             style={{
                               backgroundColor:
-                                LANG_COLOR[repo.language] || "#2563eb",
+                                LANG_COLOR[repo.language] || "var(--accent)",
                             }}
                           />
                           {repo.language}
@@ -227,7 +202,7 @@ const GitHubActivity = () => {
                 ))}
               </div>
 
-              <div className="mt-10 text-center">
+              <div className="mt-8">
                 <a
                   href={personal.socials.github}
                   target="_blank"

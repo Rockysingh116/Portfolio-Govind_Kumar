@@ -41,19 +41,19 @@ Copy the shape of a neighbouring entry in `portfolio.js`; templates are in `CONT
 - **Projects**: `category` is `"Work"` or `"Personal"`. A technology becomes a filter chip once two or more projects use the exact same string, so match existing spelling (`"Node.js"`, not `"NodeJS"`).
 - **Experience**: `tag` is `"Engineering"`, `"Data"` or `"People"`. Anything else is styled as Engineering.
 - **Articles**: a card is clickable only with `draft: false` **and** a `link`.
+- **Testimonials** named "Add a name" are filtered out; the section shows once one has a real name.
 - **`domain`** (`"company.com"`, no protocol) loads a logo from logo.dev; without it, initials are shown.
 - **`icon`** strings must exist in the consuming component's map: `iconMap` in `About.jsx`, `catIcon` in `Skills.jsx`. For a new icon, import it from `lucide-react` and add it to the map.
 
 ## Images
 
+- Hero portrait: `personal.photo` (`public/profile.jpg`). `about.image` is no longer displayed.
 - Remote URL, or a file in `public/` referenced as `"/name.webp"`.
 - Bundled: add a `.webp` to `src/assets/`, export it from `src/assets/index.jsx`, use `image.Name`. It must sit directly in `src/assets/` for migrate to upload it.
 
 ## Tech logos
 
 Add the SVG (simpleicons.org) to `src/assets/logos/`, then import and register it in `src/data/techStack.js` with its brand color. Set `dark: true` for near-black logos so they stay visible in dark mode. `resolveTech` falls back to substring matching in registry order, so check that a new name doesn't resolve to a shorter existing one.
-
-`featuredTech` order matters: the first 12 form the large logo grid.
 
 ## Replacing the resume
 

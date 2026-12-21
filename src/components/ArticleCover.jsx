@@ -18,8 +18,8 @@ const ArticleCover = ({ image, cover, title, className = "" }) => {
     );
   }
 
-  const from = cover?.from || "#6366f1";
-  const to = cover?.to || "#a855f7";
+  const from = cover?.from || "#3446c8";
+  const to = cover?.to || "#27359f";
   const emoji = cover?.emoji || "✍️";
 
   return (

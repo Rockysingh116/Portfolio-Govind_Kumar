@@ -7,7 +7,9 @@ description: Build or restyle the public pages of this portfolio (React 19, Vite
 
 ## Visual style
 
-Clean and minimal: light base, **one blue accent**, hairline borders. The header of `src/index.css` rules out gradients, glow, mesh and shimmer. A few older pieces (`TiltCard`'s glow, for instance) predate that; don't copy them into new work.
+Warm minimal: off-white paper, ink text, **one indigo accent**, hairline borders. No gradients, glow or shimmer. Headings use Bricolage Grotesque, body text Instrument Sans, both self-hosted via `@fontsource-variable`.
+
+**Alignment rule:** nav, sections and footer all use `.wrap`. Headings and content start at its left edge. Never center a narrower block (`mx-auto max-w-4xl`) inside it; limit text with `max-w-[65ch]` instead.
 
 Colors come from CSS variables that switch with the theme, so most elements need no `dark:` variant:
 
@@ -16,7 +18,9 @@ Colors come from CSS variables that switch with the theme, so most elements need
 | Text | `text-[var(--text)]`, `text-[var(--text-muted)]` |
 | Accent | `text-[var(--accent)]`, `bg-[var(--accent)]`, `bg-[var(--accent-soft)]` |
 | Borders | `border-[var(--border)]` |
-| Section background | `surface` or `surface-subtle` |
+| Section | `section` (vertical spacing) plus `surface` or `surface-subtle` |
+| Text on a solid accent | `text-[var(--on-accent)]`, never `text-white` (the dark accent is pale) |
+| Translucent bars | `glass`; `bg-[var(--bg)]/85` generates no CSS in Tailwind 3 |
 | Components | `card`, `chip`, `btn-primary`, `btn-secondary` |
 
 Avoid raw palette classes (`bg-white`, `text-gray-500`, `text-indigo-600`): they break in one theme. Status colors are the exception and need a `dark:` pair, as in `tagStyles` in `Experience.jsx`. A new variable must be defined under both `:root` and `.dark`.
@@ -25,8 +29,8 @@ The button classes set color and shape but no padding, so add it (`px-4 py-2`).
 
 ## Reuse first
 
-- `SectionHeading`: every section title; takes `subtitle`. Some callers pass `inView`, which it ignores.
-- `BrandLogo` (company, by `domain`), `TechLogo` (technology, by name)
+- `SectionHeading`: every section title; takes `subtitle`.
+- `BrandLogo` (company, by `domain`); `resolveTech` for technology logos
 - `Carousel`, `ProjectModal`, `ArticleCover`
 - `useToast()` from `Toast.jsx`: `toast.success(...)`, `toast.error(...)`
 - `motion/Reveal`, `motion/RevealGroup` + `RevealItem` for scroll reveals
@@ -46,8 +50,8 @@ const Things = () => {
   if (!things?.length) return null;
 
   return (
-    <section id="things" className="relative surface py-24">
-      <div className="container mx-auto px-4">
+    <section id="things" className="section surface">
+      <div className="wrap">
         <SectionHeading subtitle="...">Things</SectionHeading>
         {/* ... */}
       </div>
@@ -65,13 +69,14 @@ Then in `src/App.jsx`:
 1. Add a `lazy(() => import(...))` line. Only `Hero` is imported eagerly.
 2. Add it to the array inside `<main>`; array order is page order.
 3. Keep `surface` / `surface-subtle` alternating with its neighbours.
-4. If it belongs in the nav, add it to `navLinks` and `SECTION_ICONS`. The `id` must match the section's `id`; it drives scrolling, active highlighting and the command palette. The desktop bar already holds eight links and appears at `md`, so check that width.
+4. If it belongs in the nav, add it to `navLinks` and `SECTION_ICONS`. The `id` must match the section's `id`; it drives scrolling, active highlighting and the command palette. The desktop bar already holds eight links and appears at `xl`, so check 1280px.
 
 ## Animation
 
 - Animate only `opacity` and transforms. Blur was removed because it caused jank.
 - House easing is `[0.22, 1, 0.36, 1]`, at roughly 0.5-0.6s.
-- `prefers-reduced-motion` in `index.css` covers CSS animation only. Framer Motion runs in JS and ignores it, so use `useReducedMotion()` for large or looping motion.
+- Reduced motion is handled by `MotionConfig` in `App.jsx` and a media query in `index.css`. JS timers (`TypingText`, `Carousel`) must check it themselves.
+- Reveals play once (`viewport={{ once: true }}`).
 - Shared variants go in `motion/variants.js`, not in component files, to keep Fast Refresh working.
 
 ## Conventions

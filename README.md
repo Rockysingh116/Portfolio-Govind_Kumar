@@ -1,12 +1,27 @@
-# React + Vite
+# Govind Kumar — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React 19, Vite, Tailwind CSS and Framer Motion,
+with a private `/admin` panel backed by Supabase.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+cp .env.example .env   # then fill in your keys
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The site runs without any keys: it shows the content in
+`src/data/portfolio.js`, and the admin panel and contact form stay disabled.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Production build in `dist/` |
+| `npm run lint` | ESLint |
+| `npm run migrate` | Replaces **all** Supabase content with `portfolio.js`. Overwrites admin edits. |
+
+## Guides
+
+- [CONTENT_GUIDE.md](CONTENT_GUIDE.md): changing what the site says
+- [docs/ADMIN.md](docs/ADMIN.md): admin panel, database and deployment

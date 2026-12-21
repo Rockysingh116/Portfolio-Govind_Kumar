@@ -54,7 +54,7 @@ const BrandLogo = ({ name, domain, size = 48, rounded = "rounded-xl" }) => {
   // Gradient lettermark fallback.
   return (
     <div
-      className={`flex items-center justify-center bg-[var(--accent)] font-bold text-white shadow-inner ${rounded}`}
+      className={`flex items-center justify-center bg-[var(--accent)] font-bold text-[var(--on-accent)] shadow-inner ${rounded}`}
       style={{ width: size, height: size, fontSize: size * 0.36 }}
       aria-label={name}
       title={name}

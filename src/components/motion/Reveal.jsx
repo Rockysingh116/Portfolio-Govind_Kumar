@@ -3,8 +3,7 @@ import { motion } from "framer-motion";
 
 /**
  * Scroll-reveal wrapper powered by Framer Motion's `whileInView`.
- * Unlike triggerOnce animations, this re-plays every time the element
- * scrolls back into view — so the page stays alive as you move around.
+ * Plays once by default; pass once={false} to replay on re-entry.
  *
  * <Reveal><Card/></Reveal>
  * <Reveal direction="left" delay={0.1}>…</Reveal>
@@ -23,7 +22,7 @@ const Reveal = ({
   delay = 0,
   duration = 0.6,
   amount = 0.25,
-  once = false,
+  once = true,
   className,
   as = "div",
   ...rest
