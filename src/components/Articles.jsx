@@ -5,16 +5,22 @@ import SectionHeading from "./SectionHeading.jsx";
 import Carousel from "./Carousel.jsx";
 import ArticleCover from "./ArticleCover.jsx";
 import { articles as staticArticles } from "../data/portfolio.js";
+import { toneAt } from "../lib/tones.js";
 import { useContent } from "../hooks/useContent.js";
 
-const ArticleCard = ({ article }) => {
+const ArticleCard = ({ article, tone }) => {
   const isLive = !article.draft && article.link;
   const hasDetails = article.excerpt || article.points?.length > 0;
 
   return (
-    <article className="card flex h-full flex-col overflow-hidden rounded-2xl">
+    <article className={`card group flex h-full flex-col overflow-hidden rounded-2xl ${tone}`}>
       <div className="relative h-44 shrink-0 overflow-hidden bg-[var(--bg-subtle)]">
-        <ArticleCover image={article.image} cover={article.cover} title="" />
+        <ArticleCover
+          image={article.image}
+          cover={article.cover}
+          title=""
+          className="transition-transform duration-500 group-hover:scale-105"
+        />
         {article.draft && (
           <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-[var(--card)] px-3 py-1 text-xs font-medium text-[var(--text)]">
             <PenLine size={12} /> Draft
@@ -87,7 +93,7 @@ const Articles = () => {
   return (
     <section
       id="articles"
-      className="section surface"
+      className="section surface tone-coral"
     >
       <div className="wrap">
         <SectionHeading
@@ -101,7 +107,9 @@ const Articles = () => {
           getKey={(a) => a.id || a.title}
           perView={{ base: 1, md: 2, lg: 3 }}
           ariaLabel="Articles carousel"
-          renderItem={(article) => <ArticleCard article={article} />}
+          renderItem={(article, i) => (
+            <ArticleCard article={article} tone={toneAt(i + 1)} />
+          )}
         />
 
         {articles.some((a) => a.draft) && (

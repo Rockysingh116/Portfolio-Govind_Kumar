@@ -180,7 +180,7 @@ function AppInner() {
       {/* Slim scroll progress bar */}
       <motion.div
         style={{ scaleX: progress }}
-        className="fixed left-0 top-0 z-[60] h-0.5 w-full origin-left bg-[var(--accent)]"
+        className="fixed left-0 top-0 z-[60] h-1 w-full origin-left bg-[var(--accent)]"
       />
 
       {/* Navigation */}
@@ -200,7 +200,7 @@ function AppInner() {
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`relative text-sm font-medium transition-colors ${
+                  className={`relative py-1 text-sm font-medium transition-colors ${
                     activeSection === link.id
                       ? "text-[var(--accent)]"
                       : "text-[var(--text-muted)] hover:text-[var(--text)]"
@@ -210,7 +210,8 @@ function AppInner() {
                   {activeSection === link.id && (
                     <motion.span
                       layoutId="activeNav"
-                      className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-[var(--accent)]"
+                      className="absolute -inset-x-2.5 inset-y-0 -z-10 rounded-full bg-[var(--accent-soft)]"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
                 </button>

@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 /* ============================================================
-   WARM MINIMAL — off-white paper, ink text, one indigo accent.
-   No gradients, glow or shimmer. Every color is a variable so
-   light and dark stay in step.
+   WARM + COLORFUL — off-white paper, ink text, and four matched
+   tones (indigo, coral, teal, amber). A .tone-* class re-points
+   --accent for everything inside it, so chips, icons, links and
+   buttons follow along in light and dark. No gradients or glow.
    ============================================================ */
 :root {
   --bg: #fbfaf7;
@@ -18,6 +19,12 @@
   --accent-hover: #27359f;
   --accent-soft: #e9ebfa; /* accent tint for chips */
   --on-accent: #ffffff; /* text/icons on a solid accent fill */
+
+  /* Bright fills for decoration only: too light for text. */
+  --vivid-indigo: #5b6cf5;
+  --vivid-coral: #ff7f5c;
+  --vivid-teal: #22b8a6;
+  --vivid-amber: #ffc145;
 
   color-scheme: light;
 }
@@ -37,7 +44,50 @@
   color-scheme: dark;
 }
 
+/* Indigo is the default, but needs a class to win inside a toned section. */
+.tone-indigo {
+  --accent: #3446c8;
+  --accent-hover: #27359f;
+  --accent-soft: #e9ebfa;
+}
+.tone-coral {
+  --accent: #b83a14;
+  --accent-hover: #962c0c;
+  --accent-soft: #fde8e0;
+}
+.tone-teal {
+  --accent: #0c6e65;
+  --accent-hover: #08564f;
+  --accent-soft: #d9f1ed;
+}
+.tone-amber {
+  --accent: #8a5200;
+  --accent-hover: #6e4100;
+  --accent-soft: #fdeecb;
+}
+.dark .tone-indigo {
+  --accent: #9aa6ff;
+  --accent-hover: #b5beff;
+  --accent-soft: #252a47;
+}
+.dark .tone-coral {
+  --accent: #ff9f80;
+  --accent-hover: #ffb9a2;
+  --accent-soft: #45271f;
+}
+.dark .tone-teal {
+  --accent: #63d6c6;
+  --accent-hover: #8be3d7;
+  --accent-soft: #17393a;
+}
+.dark .tone-amber {
+  --accent: #f5c566;
+  --accent-hover: #f9d68e;
+  --accent-soft: #40341a;
+}
+
 html {
+  position: relative; /* lets Framer Motion measure scroll offsets */
   scroll-behavior: smooth;
 }
 
@@ -123,8 +173,12 @@ h3 {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 0.875rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease,
-    transform 0.18s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Uses `translate`, not `transform`, so it never fights Framer Motion. */
+.lift:hover {
+  translate: 0 -6px;
 }
 .card:hover {
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
@@ -140,6 +194,10 @@ h3 {
 }
 .surface-subtle {
   background: var(--bg-subtle);
+}
+/* Section background washed with the current tone. */
+.surface-tint {
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--bg));
 }
 
 /* A small accent chip / tag */
@@ -164,7 +222,11 @@ h3 {
   color: var(--on-accent);
   border-radius: 0.5rem;
   font-weight: 500;
-  transition: background-color 0.16s ease;
+  transition: background-color 0.16s ease, scale 0.16s ease;
+}
+.btn-primary:active,
+.btn-secondary:active {
+  scale: 0.97;
 }
 .btn-primary:hover {
   background: var(--accent-hover);
@@ -202,6 +264,9 @@ h3 {
    REDUCED MOTION
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
+  .lift:hover {
+    translate: none;
+  }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

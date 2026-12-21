@@ -154,31 +154,44 @@ const Contact = () => {
           {/* Contact info */}
           <motion.div
             variants={itemVariants}
-            className="border-b border-[var(--border)] bg-[var(--bg-subtle)] p-6 md:p-10 lg:border-b-0 lg:border-r"
+            className="relative overflow-hidden bg-[var(--accent)] p-6 pb-28 text-[var(--on-accent)] md:p-10 md:pb-32"
           >
-            <h3 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--text)]">
+            {/* Decorative shapes */}
+            <motion.span
+              aria-hidden
+              className="absolute -bottom-12 -right-10 h-32 w-32 md:h-44 md:w-44 rounded-full bg-[var(--vivid-coral)]"
+              animate={{ y: [0, -14, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.span
+              aria-hidden
+              className="absolute -bottom-8 right-20 h-20 w-20 md:right-24 md:h-24 md:w-24 rounded-2xl bg-[var(--vivid-amber)]"
+              animate={{ rotate: [12, 32, 12] }}
+              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <h3 className="mb-6 text-2xl font-semibold tracking-tight text-inherit">
               Contact Information
             </h3>
-            <ul className="space-y-5">
+            <ul className="relative space-y-5">
               {contactInfo.map(({ Icon, text, href, copy }) => (
                 <li key={text} className="flex items-center gap-3 text-sm sm:text-base">
-                  <Icon size={20} className="shrink-0 text-[var(--accent)]" />
+                  <Icon size={20} className="shrink-0" />
                   {href ? (
                     <a
                       href={href}
-                      className="min-w-0 break-words text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                      className="min-w-0 break-words text-inherit underline-offset-4 hover:underline"
                     >
                       {text}
                     </a>
                   ) : (
-                    <span className="text-[var(--text)]">{text}</span>
+                    <span className="text-inherit">{text}</span>
                   )}
                   {copy && (
                     <button
                       type="button"
                       onClick={copyEmail}
                       aria-label="Copy email address"
-                      className="shrink-0 p-1 text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                      className="shrink-0 p-1 text-inherit underline-offset-4 hover:underline"
                     >
                       {copied ? <Check size={16} /> : <Copy size={16} />}
                     </button>
@@ -253,7 +266,7 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={status === "sending"}
-                className="btn-primary flex w-full items-center justify-center gap-2 px-8 py-3 sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
+                className="btn-primary flex w-full items-center justify-center group gap-2 px-8 py-3 sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
                 whileTap={{ scale: 0.98 }}
               >
                 {status === "sending" ? (
@@ -263,7 +276,10 @@ const Contact = () => {
                   </>
                 ) : (
                   <>
-                    <Send size={18} /> Send Message
+                    <Send
+                      size={18}
+                      className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-1"
+                    /> Send Message
                   </>
                 )}
               </motion.button>

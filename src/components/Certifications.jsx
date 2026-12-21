@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading.jsx";
 import BrandLogo from "./BrandLogo.jsx";
 import { certifications as staticCertifications } from "../data/portfolio.js";
+import { toneAt } from "../lib/tones.js";
 import { useContent } from "../hooks/useContent.js";
 
 const containerVariants = {
@@ -28,7 +29,7 @@ const Certifications = () => {
   return (
     <section
       id="certifications"
-      className="section surface"
+      className="section surface tone-amber"
     >
       <div className="wrap">
         <SectionHeading
@@ -47,7 +48,7 @@ const Certifications = () => {
           {certifications.map((cert, index) => (
             <motion.div
               key={index}
-              className="card group flex items-start gap-5 rounded-2xl p-6"
+              className={`card lift group flex items-start gap-5 rounded-2xl p-6 ${toneAt(index + 1)}`}
               variants={cardVariants}
             >
               <div className="flex-shrink-0">

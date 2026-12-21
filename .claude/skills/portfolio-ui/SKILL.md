@@ -7,7 +7,7 @@ description: Build or restyle the public pages of this portfolio (React 19, Vite
 
 ## Visual style
 
-Warm minimal: off-white paper, ink text, **one indigo accent**, hairline borders. No gradients, glow or shimmer. Headings use Bricolage Grotesque, body text Instrument Sans, both self-hosted via `@fontsource-variable`.
+Warm and colorful: off-white paper, ink text, hairline borders, and **four tones**: `tone-indigo` (also the default), `tone-coral`, `tone-teal`, `tone-amber`. A tone class re-points `--accent` for everything inside it, so keep using `var(--accent)` and add a tone to the section or card. For lists use `toneAt(i)` from `src/lib/tones.js`. `--vivid-*` colors are for decorative shapes only; they are too light for text. No gradients or glow. Headings use Bricolage Grotesque, body text Instrument Sans, both self-hosted via `@fontsource-variable`.
 
 **Alignment rule:** nav, sections and footer all use `.wrap`. Headings and content start at its left edge. Never center a narrower block (`mx-auto max-w-4xl`) inside it; limit text with `max-w-[65ch]` instead.
 
@@ -18,7 +18,7 @@ Colors come from CSS variables that switch with the theme, so most elements need
 | Text | `text-[var(--text)]`, `text-[var(--text-muted)]` |
 | Accent | `text-[var(--accent)]`, `bg-[var(--accent)]`, `bg-[var(--accent-soft)]` |
 | Borders | `border-[var(--border)]` |
-| Section | `section` (vertical spacing) plus `surface` or `surface-subtle` |
+| Section | `section` (vertical spacing) plus `surface`, or `surface-tint` with a tone |
 | Text on a solid accent | `text-[var(--on-accent)]`, never `text-white` (the dark accent is pale) |
 | Translucent bars | `glass`; `bg-[var(--bg)]/85` generates no CSS in Tailwind 3 |
 | Components | `card`, `chip`, `btn-primary`, `btn-secondary` |
@@ -68,7 +68,7 @@ Then in `src/App.jsx`:
 
 1. Add a `lazy(() => import(...))` line. Only `Hero` is imported eagerly.
 2. Add it to the array inside `<main>`; array order is page order.
-3. Keep `surface` / `surface-subtle` alternating with its neighbours.
+3. Keep `surface` / `surface-tint` alternating with its neighbours.
 4. If it belongs in the nav, add it to `navLinks` and `SECTION_ICONS`. The `id` must match the section's `id`; it drives scrolling, active highlighting and the command palette. The desktop bar already holds eight links and appears at `xl`, so check 1280px.
 
 ## Animation
@@ -77,6 +77,8 @@ Then in `src/App.jsx`:
 - House easing is `[0.22, 1, 0.36, 1]`, at roughly 0.5-0.6s.
 - Reduced motion is handled by `MotionConfig` in `App.jsx` and a media query in `index.css`. JS timers (`TypingText`, `Carousel`) must check it themselves.
 - Reveals play once (`viewport={{ once: true }}`).
+- Hover lift: `card lift`. It uses the CSS `translate` property because Framer Motion owns `transform`.
+- `FloatingShapes` is for the hero only; `SectionHeading` animates its own words, so pass it a plain string.
 - Shared variants go in `motion/variants.js`, not in component files, to keep Fast Refresh working.
 
 ## Conventions

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from "./SectionHeading.jsx";
 import ProjectModal from "./ProjectModal.jsx";
 import { projects as staticProjects } from "../data/portfolio.js";
+import { toneAt } from "../lib/tones.js";
 import { useContent } from "../hooks/useContent.js";
 
 const MAX_TECH = 4; // chips per card; the modal lists them all
@@ -28,18 +29,18 @@ function buildFilters(items) {
 }
 
 /** One project. `large` spans a 2x2 block and leads the grid. */
-const ProjectCard = ({ project, large, onOpen }) => {
+const ProjectCard = ({ project, large, tone, onOpen }) => {
   const technologies = project.technologies || [];
   const extra = technologies.length - MAX_TECH;
   return (
     <motion.article
       layout
       onClick={onOpen}
-      className={`card group flex cursor-pointer flex-col overflow-hidden rounded-2xl ${
+      className={`card lift group flex cursor-pointer flex-col overflow-hidden rounded-2xl ${tone} ${
         large ? "md:col-span-2 lg:row-span-2" : ""
       }`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 40, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -58,7 +59,7 @@ const ProjectCard = ({ project, large, onOpen }) => {
       </div>
 
       <div className={`flex flex-col ${large ? "p-6 md:p-8" : "flex-1 p-6"}`}>
-        <p className="mb-2 text-sm text-[var(--text-muted)]">
+        <p className="mb-2 text-sm font-medium text-[var(--accent)]">
           {project.company || project.category}
         </p>
         <h3
@@ -129,7 +130,7 @@ const ProjectCard = ({ project, large, onOpen }) => {
           <ArrowUpRight
             size={18}
             aria-hidden
-            className="ml-auto text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]"
+            className="ml-auto text-[var(--accent)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
           />
         </div>
       </div>
@@ -155,7 +156,7 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="section surface-subtle"
+      className="section surface-tint"
     >
       <div className="wrap">
         <SectionHeading
@@ -198,6 +199,7 @@ const Projects = () => {
               <ProjectCard
                 key={project.id || project.title}
                 project={project}
+                tone={toneAt(projects.indexOf(project))}
                 large={i === 0 && visible.length >= 3}
                 onOpen={() => setSelected(project)}
               />

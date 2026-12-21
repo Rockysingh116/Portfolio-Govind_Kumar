@@ -54,7 +54,7 @@ const Testimonials = () => {
   if (!testimonials.length) return null;
 
   return (
-    <section id="testimonials" className="section surface-subtle">
+    <section id="testimonials" className="section surface-tint tone-teal">
       <div className="wrap">
         <SectionHeading
           subtitle="Don't just take my word for it — here's what teammates and mentors say."

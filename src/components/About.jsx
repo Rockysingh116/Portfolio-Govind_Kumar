@@ -21,6 +21,7 @@ import {
   about as staticAbout,
   personal as staticPersonal,
 } from "../data/portfolio.js";
+import { toneAt } from "../lib/tones.js";
 import { useSiteContent } from "../hooks/useContent.js";
 
 const iconMap = {
@@ -51,7 +52,7 @@ const About = () => {
   const personal = site.personal ?? staticPersonal;
 
   return (
-    <section id="about" className="section surface-subtle">
+    <section id="about" className="section surface-tint tone-coral">
       <div className="wrap">
         <SectionHeading subtitle="The human behind the code — my story, my craft, and what drives me.">
           About
@@ -100,10 +101,13 @@ const About = () => {
             {/* Quick facts */}
             <div className="card rounded-2xl p-5">
               <div className="space-y-4">
-                {about.quickFacts.map((fact) => {
+                {about.quickFacts.map((fact, i) => {
                   const Icon = iconMap[fact.icon] ?? Layers;
                   return (
-                    <div key={fact.label} className="flex items-center gap-3">
+                    <div
+                      key={fact.label}
+                      className={`flex items-center gap-3 ${toneAt(i)}`}
+                    >
                       <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                         <Icon size={16} />
                       </span>
@@ -161,15 +165,15 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            {about.expertise.map((exp) => {
+            {about.expertise.map((exp, i) => {
               const Icon = iconMap[exp.icon] ?? MonitorSmartphone;
               return (
                 <motion.div
                   key={exp.title}
                   variants={item}
-                  className="card h-full rounded-2xl p-6"
+                  className={`card lift group h-full rounded-2xl p-6 ${toneAt(i)}`}
                 >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--on-accent)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                     <Icon size={22} />
                   </div>
                   <h4 className="mb-2 font-semibold text-[var(--text)]">

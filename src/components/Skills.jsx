@@ -16,6 +16,7 @@ import {
 import SectionHeading from "./SectionHeading.jsx";
 import RevealGroup, { RevealItem } from "./motion/RevealGroup.jsx";
 import { skillCategories } from "../data/portfolio.js";
+import { toneAt } from "../lib/tones.js";
 import { resolveTech } from "../data/techStack.js";
 
 // Modern lucide icons for each category (no more emojis).
@@ -34,7 +35,7 @@ const catIcon = {
 };
 
 const Skills = () => (
-  <section id="skills" className="section surface">
+  <section id="skills" className="section surface tone-teal">
     <div className="wrap">
       <SectionHeading subtitle="A battle-tested toolkit spanning frontend, backend, data, and AI — the arsenal I reach for to ship real products.">
         My Tech Arsenal
@@ -45,12 +46,14 @@ const Skills = () => (
         stagger={0.05}
         amount={0.05}
       >
-        {skillCategories.map((category) => {
+        {skillCategories.map((category, i) => {
           const Icon = catIcon[category.icon] ?? LayoutDashboard;
           return (
-            <RevealItem key={category.title} className="hairline py-7">
+            <RevealItem key={category.title} className={`hairline py-7 ${toneAt(i)}`}>
               <h3 className="mb-4 flex items-center gap-2.5 text-lg font-semibold text-[var(--text)]">
-                <Icon size={20} className="shrink-0 text-[var(--accent)]" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <Icon size={19} />
+                </span>
                 {category.title}
               </h3>
               <ul className="flex flex-wrap gap-2">
@@ -59,7 +62,7 @@ const Skills = () => (
                   return (
                     <li
                       key={skill}
-                      className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-sm text-[var(--text)]"
+                      className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-sm text-[var(--text)] transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
                     >
                       {entry && (
                         <span

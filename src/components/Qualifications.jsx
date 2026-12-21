@@ -14,7 +14,7 @@ const Qualifications = () => {
   const languages = site.languages ?? staticLanguages;
 
   return (
-    <section id="qualifications" className="section surface-subtle">
+    <section id="qualifications" className="section surface-tint tone-teal">
       <div className="wrap">
         <SectionHeading>Education</SectionHeading>
 

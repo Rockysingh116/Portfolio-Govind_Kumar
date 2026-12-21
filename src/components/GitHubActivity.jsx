@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import SectionHeading from "./SectionHeading.jsx";
+import { toneAt } from "../lib/tones.js";
 import { useGitHub } from "../hooks/useGitHub.js";
 import { personal, repoDescriptions } from "../data/portfolio.js";
 
@@ -59,7 +60,7 @@ const GitHubActivity = () => {
   return (
     <section
       id="github"
-      className="section surface-subtle"
+      className="section surface-tint tone-amber"
     >
       <div className="wrap">
         <SectionHeading
@@ -158,7 +159,7 @@ const GitHubActivity = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="card group flex flex-col rounded-2xl p-6"
+                    className={`card lift group flex flex-col rounded-2xl p-6 ${toneAt(i)}`}
                   >
                     <div className="mb-2 flex items-start justify-between gap-2">
                       <h3 className="flex items-center gap-2 font-semibold text-[var(--text)]">

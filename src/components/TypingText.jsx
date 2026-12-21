@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { toneAt } from "../lib/tones.js";
 
 /**
  * Cycles through `words`, typing and deleting each one with a blinking cursor.
@@ -41,7 +42,7 @@ const TypingText = ({ words, className = "" }) => {
   if (reduceMotion) return <span className={className}>{words[0]}</span>;
 
   return (
-    <span className={className}>
+    <span className={`${toneAt(index)} text-[var(--accent)] ${className}`}>
       {text}
       <span className="ml-0.5 inline-block w-0.5 animate-blink bg-[var(--accent)] align-middle">
         &nbsp;

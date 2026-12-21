@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
 import TypingText from "./TypingText.jsx";
+import FloatingShapes from "./motion/FloatingShapes.jsx";
+import { toneAt } from "../lib/tones.js";
 import { useCountUp } from "../hooks/useCountUp.js";
 import {
   about as staticAbout,
@@ -12,11 +14,11 @@ import {
 } from "../data/portfolio.js";
 import { useSiteContent } from "../hooks/useContent.js";
 
-const StatItem = ({ stat, start }) => {
+const StatItem = ({ stat, start, tone }) => {
   const value = useCountUp(stat.value, start);
   return (
-    <div>
-      <p className="text-3xl font-semibold tracking-tight text-[var(--text)] md:text-4xl">
+    <div className={tone}>
+      <p className="text-4xl font-semibold tracking-tight text-[var(--accent)] md:text-5xl">
         {value}
         {stat.suffix}
       </p>
@@ -35,6 +37,17 @@ const fadeUp = {
   }),
 };
 
+// Letters of the name spring up one after another.
+const letter = {
+  hidden: { opacity: 0, y: "0.6em", rotate: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    transition: { type: "spring", stiffness: 320, damping: 20 },
+  },
+};
+
 const Hero = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const { data: site } = useSiteContent();
@@ -46,7 +59,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative flex items-center lg:min-h-screen surface pt-16"
+      className="relative flex items-center overflow-hidden lg:min-h-screen surface pt-16"
     >
       <div className="wrap pb-16 pt-12 md:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-20">
@@ -68,13 +81,32 @@ const Hero = () => {
 
           {/* Name + role */}
           <motion.h1
-            custom={1}
-            variants={fadeUp}
+            aria-label={personal.name}
             initial="hidden"
             animate="visible"
+            variants={{
+              visible: {
+                transition: { staggerChildren: 0.035, delayChildren: 0.15 },
+              },
+            }}
             className="text-5xl font-semibold leading-[1.02] tracking-tight text-[var(--text)] sm:text-6xl md:text-7xl"
           >
-            {personal.name}
+            {personal.name.split(" ").map((w, wi) => (
+              <React.Fragment key={wi}>
+                {wi > 0 && " "}
+                <span aria-hidden className="inline-block whitespace-nowrap">
+                  {[...w].map((ch, i) => (
+                    <motion.span
+                      key={i}
+                      className="inline-block"
+                      variants={letter}
+                    >
+                      {ch}
+                    </motion.span>
+                  ))}
+                </span>
+              </React.Fragment>
+            ))}
           </motion.h1>
 
           <motion.div
@@ -108,9 +140,13 @@ const Hero = () => {
           >
             <a
               href="#projects"
-              className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm"
+              className="btn-primary group inline-flex items-center gap-2 px-6 py-3 text-sm"
             >
-              View my work <ArrowRight size={16} />
+              View my work {" "}
+              <ArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-1"
+              />
             </a>
             <a
               href={personal.resumeUrl}
@@ -144,13 +180,14 @@ const Hero = () => {
           </div>
 
           {/* Portrait */}
-          <motion.figure
-            custom={3}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="card w-full max-w-[380px] overflow-hidden rounded-2xl"
+          <motion.div
+            className="relative mx-6 my-8 max-w-[380px] lg:m-0"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
+            <FloatingShapes />
+            <figure className="card relative z-10 overflow-hidden rounded-2xl">
             <img
               src={photo}
               alt={personal.name}
@@ -168,7 +205,8 @@ const Hero = () => {
                 </span>
               )}
             </figcaption>
-          </motion.figure>
+            </figure>
+          </motion.div>
         </div>
 
         {/* Stats */}
@@ -180,8 +218,8 @@ const Hero = () => {
           animate="visible"
           className="mt-14 grid grid-cols-2 gap-8 border-t border-[var(--border)] pt-8 sm:grid-cols-4"
         >
-          {stats.map((stat) => (
-            <StatItem key={stat.label} stat={stat} start={inView} />
+          {stats.map((stat, i) => (
+            <StatItem key={stat.label} stat={stat} start={inView} tone={toneAt(i)} />
           ))}
         </motion.div>
       </div>
