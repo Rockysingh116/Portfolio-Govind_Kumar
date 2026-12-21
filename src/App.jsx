@@ -6,7 +6,7 @@ import {
   X,
   ArrowUp,
   FileText,
-  Command as CommandIcon,
+  Search,
   Home,
   User,
   Wrench,
@@ -23,16 +23,13 @@ import {
   motion,
   AnimatePresence,
   MotionConfig,
-  useScroll,
-  useSpring,
 } from "framer-motion";
 
 import Hero from "./components/Hero.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import Logo from "./components/Logo.jsx";
-import Footer from "./components/Footer.jsx";
-import SkillsBand from "./components/SkillsBand.jsx";
 import Preloader from "./components/Preloader.jsx";
+import Footer from "./components/Footer.jsx";
 import SectionFallback from "./components/SectionFallback.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import { ToastProvider, useToast } from "./components/Toast.jsx";
@@ -53,14 +50,15 @@ import { useTheme } from "./hooks/useTheme.js";
 import { useActiveSection } from "./hooks/useActiveSection.js";
 import { personal } from "./data/portfolio.js";
 
+// `menuOnly` links are left out of the desktop bar.
 const navLinks = [
   { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Journey" },
-  { id: "qualifications", label: "Education" },
-  { id: "github", label: "GitHub" },
-  { id: "articles", label: "Articles" },
+  { id: "experience", label: "Experience" },
+  { id: "qualifications", label: "Education", menuOnly: true },
+  { id: "articles", label: "Writing" },
+  { id: "github", label: "GitHub", menuOnly: true },
   { id: "contact", label: "Contact" },
 ];
 
@@ -87,13 +85,6 @@ function AppInner() {
     "hero",
     ...navLinks.map((l) => l.id),
   ]);
-
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -176,22 +167,15 @@ function AppInner() {
   ];
 
   return (
-    <div className="relative min-h-screen surface">
-      {/* Branded loading screen */}
+    <div className="grain relative min-h-screen surface">
       <Preloader />
 
       {/* ⌘K command palette */}
       <CommandPalette commands={commands} />
 
-      {/* Slim scroll progress bar */}
-      <motion.div
-        style={{ scaleX: progress }}
-        className="fixed left-0 top-0 z-[60] h-1 w-full origin-left bg-[var(--accent)]"
-      />
-
       {/* Navigation */}
       <nav className="fixed z-50 w-full border-b border-[var(--border)] glass">
-        <div className="wrap py-4">
+        <div className="wrap py-3.5">
           <div className="flex items-center justify-between">
             <button
               onClick={() => scrollTo("hero")}
@@ -201,8 +185,8 @@ function AppInner() {
             </button>
 
             {/* Desktop links */}
-            <div className="hidden items-center space-x-6 xl:flex">
-              {navLinks.map((link) => (
+            <div className="hidden items-center gap-6 lg:flex">
+              {navLinks.filter((l) => !l.menuOnly).map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
@@ -213,13 +197,6 @@ function AppInner() {
                   }`}
                 >
                   {link.label}
-                  {activeSection === link.id && (
-                    <motion.span
-                      layoutId="activeNav"
-                      className="absolute -inset-x-2.5 inset-y-0 -z-10 rounded-full bg-[var(--accent-soft)]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
                 </button>
               ))}
 
@@ -231,24 +208,27 @@ function AppInner() {
                   )
                 }
                 aria-label="Open command palette"
-                className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="flex items-center gap-2 rounded-md border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                 title="Command palette (Ctrl/⌘ + K)"
               >
-                <CommandIcon size={13} /> K
+                <Search size={14} /> Search
+                <kbd className="rounded border border-[var(--border)] px-1 font-mono text-[10px]">
+                  Ctrl K
+                </kbd>
               </button>
 
               <a
                 href={personal.resumeUrl}
                 download="GOVIND_KUMAR.pdf"
-                className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
+                className="text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
               >
-                <FileText size={16} /> Resume
+                Resume
               </a>
               <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             </div>
 
             {/* Mobile controls */}
-            <div className="flex items-center gap-2 xl:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               <button
                 onClick={() =>
                   window.dispatchEvent(
@@ -258,7 +238,7 @@ function AppInner() {
                 aria-label="Open command palette"
                 className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
               >
-                <CommandIcon size={18} />
+                <Search size={18} />
               </button>
               <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
               <button
@@ -280,7 +260,7 @@ function AppInner() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] xl:hidden"
+              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] lg:hidden"
             >
               <div className="wrap flex flex-col py-4">
                 {navLinks.map((link) => (
@@ -312,16 +292,15 @@ function AppInner() {
       {/* Main Content */}
       <main>
         <Hero />
-        <SkillsBand />
         {[
           About,
-          Skills,
           Projects,
+          Skills,
           Experience,
           Qualifications,
           Certifications,
-          GitHubActivity,
           Articles,
+          GitHubActivity,
           Testimonials,
           Contact,
         ].map((Section, i) => (
@@ -337,12 +316,12 @@ function AppInner() {
       <AnimatePresence>
         {showTop && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll to top"
-            className="btn-primary fixed bottom-6 right-6 z-50 hidden xl:flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
+            className="btn-primary fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center xl:flex"
           >
             <ArrowUp size={20} />
           </motion.button>

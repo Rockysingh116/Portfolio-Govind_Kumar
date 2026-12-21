@@ -1,29 +1,16 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 
-/**
- * Manages light/dark theme with localStorage persistence and
- * a fallback to the user's OS preference.
- */
+const KEY = "theme-choice"; // also read in index.html, before first paint
+
+/** Light/dark theme. Dark by default; a visitor's own choice is remembered. */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    const stored = localStorage.getItem("theme");
-    if (stored === "light" || stored === "dark") return stored;
-    // Light-first, clean design. Respect an explicit OS dark preference.
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  });
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem(KEY) === "light" ? "light" : "dark"
+  );
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
   /**
@@ -34,6 +21,7 @@ export function useTheme() {
   const toggleTheme = (event) => {
     const next = theme === "dark" ? "light" : "dark";
     const root = document.documentElement;
+    localStorage.setItem(KEY, next);
     if (
       !document.startViewTransition ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches

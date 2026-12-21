@@ -1,16 +1,6 @@
 import React from "react";
 
-/**
- * Lightweight placeholder shown while a lazily-loaded section chunk
- * is being fetched. Keeps layout height so the page doesn't jump.
- */
-const SectionFallback = () => (
-  <div className="flex min-h-[40vh] items-center justify-center py-20">
-    <div className="flex flex-col items-center gap-3">
-      <span className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
-      <span className="text-sm text-[var(--text-muted)]">Loading…</span>
-    </div>
-  </div>
-);
+/** Keeps some height while a lazily loaded section arrives. */
+const SectionFallback = () => <div className="min-h-[40vh]" aria-hidden />;
 
 export default SectionFallback;

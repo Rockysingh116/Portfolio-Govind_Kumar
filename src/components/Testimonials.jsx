@@ -1,7 +1,6 @@
 import React from "react";
-import { Quote } from "lucide-react";
 
-import SectionHeading from "./SectionHeading.jsx";
+import Section from "./Section.jsx";
 import Carousel from "./Carousel.jsx";
 import BrandLogo from "./BrandLogo.jsx";
 import { testimonials as staticTestimonials } from "../data/portfolio.js";
@@ -21,14 +20,8 @@ const initials = (name) =>
 
 const TestimonialCard = ({ t }) => (
   <blockquote
-    className="card flex h-full flex-col rounded-2xl p-7"
+    className="card flex h-full flex-col p-7"
   >
-    <Quote
-      className="mb-4 text-[var(--accent)]"
-      size={26}
-      strokeWidth={2.5}
-    />
-
     <p className="flex-1 leading-relaxed text-[var(--text)]">“{t.quote}”</p>
 
     <footer className="hairline mt-6 flex items-center gap-3 pt-5">
@@ -54,27 +47,15 @@ const Testimonials = () => {
   if (!testimonials.length) return null;
 
   return (
-    <section id="testimonials" className="section surface-tint tone-teal">
-      <div className="wrap">
-        <SectionHeading
-          subtitle="Don't just take my word for it — here's what teammates and mentors say."
-        >
-          Testimonials
-        </SectionHeading>
-
-        <div>
-          <Carousel
-            items={testimonials}
-            getKey={(t, i) => `${t.name}-${i}`}
-            perView={{ base: 1, md: 2, lg: 2 }}
-            autoPlay
-            interval={6000}
-            ariaLabel="Testimonials carousel"
-            renderItem={(t) => <TestimonialCard t={t} />}
-          />
-        </div>
-      </div>
-    </section>
+    <Section id="testimonials" label="Testimonials" title="What people say.">
+      <Carousel
+        items={testimonials}
+        getKey={(t, i) => `${t.name}-${i}`}
+        perView={{ base: 1, md: 2, lg: 2 }}
+        ariaLabel="Testimonials carousel"
+        renderItem={(t) => <TestimonialCard t={t} />}
+      />
+    </Section>
   );
 };
 

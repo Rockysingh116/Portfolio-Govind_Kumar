@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/Logo.svg" />
@@ -20,18 +20,14 @@
       content="Govind Kumar, Software Engineer, Full-Stack Developer, React Developer, Next.js, Node.js, Python, TypeScript, Generative AI, LLM, Web Developer, Portfolio, Kolkata, India"
     />
     <meta name="author" content="Govind Kumar" />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#0a0a0a" />
 
     <!-- Set theme before paint to avoid a flash of the wrong theme. -->
     <script>
       (function () {
         try {
-          var s = localStorage.getItem("theme");
-          var dark =
-            s === "dark" ||
-            (s !== "light" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
-          if (dark) document.documentElement.classList.add("dark");
+          if (localStorage.getItem("theme-choice") === "light")
+            document.documentElement.classList.remove("dark");
         } catch (e) {
           /* localStorage/matchMedia unavailable — fall back to CSS default */
         }

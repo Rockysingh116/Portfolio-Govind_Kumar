@@ -1,16 +1,8 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  ExternalLink,
-  Github,
-  Lock,
-  Target,
-  Lightbulb,
-  TrendingUp,
-  CheckCircle2,
-  Building2,
-} from "lucide-react";
+import { X } from "lucide-react";
+
+import { realImage } from "../lib/display.js";
 
 /**
  * Full-screen project case-study modal. Opens when a project card is clicked.
@@ -41,7 +33,7 @@ const ProjectModal = ({ project, onClose }) => {
           exit={{ opacity: 0 }}
         >
           <div
-            className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -50,74 +42,57 @@ const ProjectModal = ({ project, onClose }) => {
             role="dialog"
             aria-modal="true"
             aria-label={`${project.title} details`}
-            initial={{ opacity: 0, y: 40, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.96 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
+            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-2xl"
           >
-            {/* Header image */}
-            <div className="relative h-52 shrink-0 overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <button
-                onClick={onClose}
-                aria-label="Close"
-                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
-              >
-                <X size={18} />
-              </button>
-              <div className="absolute bottom-4 left-5 right-5">
-                <h3 className="text-2xl font-bold text-white drop-shadow">
-                  {project.title}
-                </h3>
-                {project.company && (
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-200">
-                    <Building2 size={14} /> {project.company}
-                  </p>
-                )}
-              </div>
-            </div>
+            <button
+              onClick={onClose}
+              aria-label="Close"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded border border-[var(--border)] bg-[var(--card)] transition-colors hover:text-[var(--accent)]"
+            >
+              <X size={18} />
+            </button>
 
             {/* Scrollable body */}
-            <div className="flex-1 space-y-6 overflow-y-auto p-6">
-              {/* Tech */}
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="chip px-3 py-1 text-xs"
-                  >
-                    {tech}
-                  </span>
-                ))}
+            <div className="flex-1 space-y-7 overflow-y-auto p-6 md:p-9">
+              <div>
+                <h3 className="pr-12 text-2xl font-black tracking-tight md:text-3xl">
+                  {project.title}
+                </h3>
+                <p className="mt-1.5 text-[var(--text-muted)]">
+                  {project.company || project.category}
+                </p>
               </div>
+
+              {realImage(project.image) && (
+                <img
+                  src={project.image}
+                  alt={`Screenshot of ${project.title}`}
+                  className="w-full rounded border border-[var(--border)]"
+                />
+              )}
 
               {/* Case study, or fallback description */}
               {project.problem || project.approach || project.outcomes ? (
                 <div className="space-y-5">
                   {project.problem && (
                     <Block
-                      Icon={Target}
-                      title="The Problem"
+                      title="Problem"
                       body={project.problem}
                     />
                   )}
                   {project.approach && (
                     <Block
-                      Icon={Lightbulb}
-                      title="My Approach"
+                      title="Approach"
                       body={project.approach}
                     />
                   )}
                   {project.outcomes && (
                     <Block
-                      Icon={TrendingUp}
-                      title="The Outcome"
+                      title="Outcome"
                       body={project.outcomes}
                     />
                   )}
@@ -131,55 +106,49 @@ const ProjectModal = ({ project, onClose }) => {
               {/* Highlights */}
               {project.highlights?.length > 0 && (
                 <div>
-                  <h4 className="mb-3 text-sm font-semibold text-[var(--text)]">
-                    Highlights
-                  </h4>
-                  <ul className="space-y-2">
+                  <h4 className="mb-2 font-extrabold">Highlights</h4>
+                  <ul className="list-disc space-y-1.5 pl-5 text-[var(--text-muted)]">
                     {project.highlights.map((h) => (
-                      <li
-                        key={h}
-                        className="flex items-start gap-2 text-sm text-[var(--text-muted)]"
-                      >
-                        <CheckCircle2
-                          size={16}
-                          className="mt-0.5 shrink-0 text-[var(--accent)]"
-                        />
-                        {h}
-                      </li>
+                      <li key={h}>{h}</li>
                     ))}
                   </ul>
                 </div>
               )}
-            </div>
 
-            {/* Footer actions */}
-            <div className="flex shrink-0 items-center gap-3 border-t border-[var(--border)] p-5">
-              {project.liveLink ? (
-                <a
-                  href={project.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg btn-primary py-2.5 text-sm"
-                >
-                  <ExternalLink size={16} /> Live Demo
-                </a>
-              ) : null}
-              {project.githubLink ? (
-                <a
-                  href={project.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-1 items-center justify-center gap-2 btn-secondary py-2.5 text-sm"
-                >
-                  <Github size={16} /> View Code
-                </a>
-              ) : null}
-              {!project.liveLink && !project.githubLink && (
-                <span className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--bg-subtle)] py-2.5 text-sm font-medium text-[var(--text-muted)]">
-                  <Lock size={14} /> Proprietary / under NDA
-                </span>
+              {project.technologies?.length > 0 && (
+                <div>
+                  <h4 className="mb-1.5 font-extrabold">Built with</h4>
+                  <p className="text-[var(--text-muted)]">
+                    {project.technologies.join(", ")}
+                  </p>
+                </div>
               )}
             </div>
+
+            {(project.liveLink || project.githubLink) && (
+              <div className="flex shrink-0 gap-3 border-t border-[var(--border)] px-6 py-5 md:px-9">
+                {project.liveLink && (
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary px-5 py-2.5"
+                  >
+                    Live demo
+                  </a>
+                )}
+                {project.githubLink && (
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary px-5 py-2.5"
+                  >
+                    Source code
+                  </a>
+                )}
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}
@@ -187,13 +156,10 @@ const ProjectModal = ({ project, onClose }) => {
   );
 };
 
-const Block = ({ Icon, title, body }) => (
+const Block = ({ title, body }) => (
   <div>
-    <h4 className="mb-1.5 flex items-center gap-2 font-semibold text-[var(--text)]">
-      <Icon size={18} className="text-[var(--accent)]" />
-      {title}
-    </h4>
-    <p className="pl-7 text-[var(--text-muted)]">{body}</p>
+    <h4 className="mb-1.5 font-extrabold">{title}</h4>
+    <p className="leading-relaxed text-[var(--text-muted)]">{body}</p>
   </div>
 );
 
