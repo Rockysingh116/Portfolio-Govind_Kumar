@@ -114,12 +114,12 @@ const CommandPalette = ({ commands }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-gray-200 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 /95"
+            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
             onKeyDown={onListKey}
           >
             {/* Search input */}
-            <div className="flex items-center gap-3 border-b border-gray-100 px-4 dark:border-white/10">
-              <Search size={18} className="text-gray-400" />
+            <div className="flex items-center gap-3 border-b border-[var(--border)] px-4">
+              <Search size={18} className="text-[var(--text-muted)]" />
               <input
                 ref={inputRef}
                 value={query}
@@ -128,9 +128,9 @@ const CommandPalette = ({ commands }) => {
                   setActive(0);
                 }}
                 placeholder="Jump to a section or run a command…"
-                className="w-full bg-transparent py-4 text-gray-900 placeholder-gray-400 focus:outline-none dark:text-white"
+                className="w-full bg-transparent py-4 text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
-              <kbd className="hidden rounded border border-gray-200 px-1.5 py-0.5 text-[10px] font-medium text-gray-500 sm:inline dark:border-white/10 dark:text-gray-400">
+              <kbd className="hidden rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)] sm:inline">
                 ESC
               </kbd>
             </div>
@@ -163,7 +163,7 @@ const CommandPalette = ({ commands }) => {
                           className={
                             isActive
                               ? "text-[var(--accent)]"
-                              : "text-gray-400"
+                              : "text-[var(--text-muted)]"
                           }
                         />
                       )}
@@ -171,10 +171,10 @@ const CommandPalette = ({ commands }) => {
                         {cmd.label}
                       </span>
                       {cmd.hint && (
-                        <span className="text-xs text-gray-400">{cmd.hint}</span>
+                        <span className="text-xs text-[var(--text-muted)]">{cmd.hint}</span>
                       )}
                       {isActive && (
-                        <CornerDownLeft size={14} className="text-gray-400" />
+                        <CornerDownLeft size={14} className="text-[var(--text-muted)]" />
                       )}
                     </button>
                   );
@@ -183,7 +183,7 @@ const CommandPalette = ({ commands }) => {
             </div>
 
             {/* Footer hint bar */}
-            <div className="flex items-center gap-4 border-t border-gray-100 px-4 py-2.5 text-[11px] text-gray-400 dark:border-white/10">
+            <div className="flex items-center gap-4 border-t border-[var(--border)] px-4 py-2.5 text-[11px] text-[var(--text-muted)]">
               <span className="flex items-center gap-1">
                 <ArrowUp size={12} />
                 <ArrowDown size={12} /> navigate

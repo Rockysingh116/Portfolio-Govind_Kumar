@@ -11,6 +11,7 @@
     "migrate": "node --experimental-loader ./scripts/asset-loader.mjs ./scripts/migrate.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
     "@supabase/supabase-js": "^2.110.5",
     "framer-motion": "^12.7.3",
     "lucide-react": "^0.488.0",

@@ -70,32 +70,6 @@ export const tech = {
   Turborepo: { logo: turborepo, color: "#EF4444" },
 };
 
-// The curated set shown as the big logo grid + marquee (order matters).
-export const featuredTech = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "JavaScript",
-  "Tailwind CSS",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "MySQL",
-  "Python",
-  "Redux",
-  "React Query",
-  "OpenAI",
-  "GitHub Copilot",
-  "Git",
-  "Docker",
-  "AWS",
-  "Figma",
-  "Vite",
-  "HTML5",
-  "CSS3",
-  "Bootstrap",
-];
-
 // Helper: resolve a skill string to a tech entry (loose match).
 export function resolveTech(name) {
   if (tech[name]) return tech[name];

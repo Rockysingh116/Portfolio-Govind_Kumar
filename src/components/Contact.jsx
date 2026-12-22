@@ -1,9 +1,7 @@
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, Send, Copy, Check } from "lucide-react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { Copy, Check } from "lucide-react";
 
-import SectionHeading from "./SectionHeading.jsx";
+import Section from "./Section.jsx";
 import { useToast } from "./Toast.jsx";
 import { personal as staticPersonal } from "../data/portfolio.js";
 import { useSiteContent } from "../hooks/useContent.js";
@@ -20,41 +18,15 @@ const FALLBACK_KEY = "YOUR_WEB3FORMS_ACCESS_KEY"; // EDIT ME (or use .env)
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || FALLBACK_KEY;
 const ENDPOINT = "https://api.web3forms.com/submit";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
 const Contact = () => {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending
   const [copied, setCopied] = useState(false);
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const toast = useToast();
 
   const { data: site } = useSiteContent();
   const personal = site.personal ?? staticPersonal;
-
-  const contactInfo = [
-    {
-      Icon: Mail,
-      text: personal.email,
-      href: personal.email ? `mailto:${personal.email}` : null,
-      copy: true,
-    },
-    {
-      Icon: Phone,
-      text: personal.phone,
-      href: personal.phone ? `tel:${personal.phone.replace(/\s/g, "")}` : null,
-    },
-    { Icon: MapPin, text: personal.location, href: null },
-  ];
 
   const handleChange = (e) => {
     const { id, value } = e.target;
@@ -114,7 +86,7 @@ const Contact = () => {
       });
       const data = await res.json();
       if (data.success) {
-        toast.success("Message sent! I'll get back to you soon. 🎉");
+        toast.success("Message sent! I'll get back to you soon.");
         setFormState({ name: "", email: "", message: "" });
       } else {
         throw new Error(data.message || "Request failed");
@@ -128,162 +100,125 @@ const Contact = () => {
   };
 
   const inputClass = (field) =>
-    `w-full rounded-lg border bg-[var(--bg)] px-4 py-2.5 text-[var(--text)] transition-colors focus:outline-none focus:ring-1 ${
+    `w-full rounded-md border bg-[var(--card)] px-4 py-3 text-[var(--text)] transition-colors focus:outline-none focus:ring-1 ${
       errors[field]
         ? "border-red-400 focus:border-red-500 focus:ring-red-500"
-        : "border-[var(--border)] focus:border-[var(--accent)] focus:ring-[var(--accent)]"
+        : "border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-[var(--accent)]"
     }`;
 
   return (
-    <section
+    <Section
       id="contact"
-      className="relative surface-subtle py-24"
+      label="Contact"
+      title="Let's build something."
+      intro="Have a role, a freelance project or just a question? Write to me and I'll get back to you soon."
     >
-      <div className="container mx-auto px-4">
-        <SectionHeading
-          inView={inView}
-          subtitle="Got an idea, a role, or just want to say hi? Let's turn it into something real — my inbox is always open."
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
+      <div>
+      <div className="flex items-center gap-3 text-lg">
+        <a
+          href={`mailto:${personal.email}`}
+          className="min-w-0 break-words font-bold transition-colors hover:text-[var(--accent)]"
         >
-          Let&apos;s Build Together
-        </SectionHeading>
-
-        <motion.div
-          ref={ref}
-          className="mx-auto grid max-w-5xl grid-cols-1 gap-12 md:grid-cols-2"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          {personal.email}
+        </a>
+        <button
+          type="button"
+          onClick={copyEmail}
+          aria-label="Copy email address"
+          className="shrink-0 p-2 text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
         >
-          {/* Contact info */}
-          <motion.div variants={itemVariants}>
-            <h3 className="mb-6 text-2xl font-semibold text-[var(--text)]">
-              Contact Information
-            </h3>
-            <div className="space-y-4">
-              {contactInfo.map(({ Icon, text, href, copy }) => {
-                const content = (
-                  <motion.div
-                    className="flex items-center gap-4"
-                    whileHover={{ x: 8 }}
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                      <Icon size={20} />
-                    </span>
-                    <span className="text-[var(--text-muted)]">
-                      {text}
-                    </span>
-                    {copy && (
-                      <button
-                        type="button"
-                        onClick={(ev) => {
-                          ev.preventDefault();
-                          copyEmail();
-                        }}
-                        aria-label="Copy email address"
-                        className="ml-1 text-gray-400 transition-colors hover:text-[var(--accent)] dark:hover:text-[var(--accent)]"
-                      >
-                        {copied ? <Check size={16} /> : <Copy size={16} />}
-                      </button>
-                    )}
-                  </motion.div>
-                );
-                return href ? (
-                  <a key={text} href={href} className="block">
-                    {content}
-                  </a>
-                ) : (
-                  <div key={text}>{content}</div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Form */}
-          <motion.div variants={itemVariants}>
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              {/* Honeypot — hidden from humans, catches bots */}
-              <input
-                type="checkbox"
-                name="botcheck"
-                tabIndex={-1}
-                autoComplete="off"
-                className="hidden"
-                aria-hidden="true"
-              />
-
-              <div>
-                <label htmlFor="name" className="mb-2 block text-[var(--text)]">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  value={formState.name}
-                  onChange={handleChange}
-                  className={inputClass("name")}
-                  aria-invalid={!!errors.name}
-                />
-                {errors.name && (
-                  <p className="mt-1 text-sm text-red-500">{errors.name}</p>
-                )}
-              </div>
-              <div>
-                <label htmlFor="email" className="mb-2 block text-[var(--text)]">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  value={formState.email}
-                  onChange={handleChange}
-                  className={inputClass("email")}
-                  aria-invalid={!!errors.email}
-                />
-                {errors.email && (
-                  <p className="mt-1 text-sm text-red-500">{errors.email}</p>
-                )}
-              </div>
-              <div>
-                <label htmlFor="message" className="mb-2 block text-[var(--text)]">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  value={formState.message}
-                  onChange={handleChange}
-                  className={inputClass("message")}
-                  aria-invalid={!!errors.message}
-                />
-                {errors.message && (
-                  <p className="mt-1 text-sm text-red-500">{errors.message}</p>
-                )}
-              </div>
-
-              <motion.button
-                type="submit"
-                disabled={status === "sending"}
-                className="flex w-full items-center justify-center gap-2 btn-primary py-3  disabled:cursor-not-allowed disabled:opacity-70"
-                whileHover={{ scale: status === "sending" ? 1 : 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {status === "sending" ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send size={18} /> Send Message
-                  </>
-                )}
-              </motion.button>
-            </form>
-          </motion.div>
-        </motion.div>
+          {copied ? <Check size={18} /> : <Copy size={18} />}
+        </button>
       </div>
-    </section>
+      <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
+        {personal.phone && (
+          <a
+            href={`tel:${personal.phone.replace(/\s/g, "")}`}
+            className="transition-colors hover:text-[var(--accent)]"
+          >
+            {personal.phone}
+          </a>
+        )}
+        <span className="block">{personal.location}</span>
+      </p>
+
+      </div>
+
+      <div>
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          {/* Honeypot — hidden from humans, catches bots */}
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            className="hidden"
+            aria-hidden="true"
+          />
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="mb-2 block text-sm font-medium text-[var(--text)]">
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                value={formState.name}
+                onChange={handleChange}
+                className={inputClass("name")}
+                aria-invalid={!!errors.name}
+              />
+              {errors.name && (
+                <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.name}</p>
+              )}
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-2 block text-sm font-medium text-[var(--text)]">
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                value={formState.email}
+                onChange={handleChange}
+                className={inputClass("email")}
+                aria-invalid={!!errors.email}
+              />
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.email}</p>
+              )}
+            </div>
+          </div>
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm font-medium text-[var(--text)]">
+              Message
+            </label>
+            <textarea
+              id="message"
+              rows={5}
+              value={formState.message}
+              onChange={handleChange}
+              className={inputClass("message")}
+              aria-invalid={!!errors.message}
+            />
+            {errors.message && (
+              <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.message}</p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="btn-primary px-6 py-3 disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {status === "sending" ? "Sending…" : "Send message"}
+          </button>
+        </form>
+      </div>
+      </div>
+    </Section>
   );
 };
 

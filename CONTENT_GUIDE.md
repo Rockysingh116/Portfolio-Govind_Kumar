@@ -8,6 +8,12 @@ shows lives in ONE file:
 To update your portfolio you edit that file, save, and the site updates. This
 guide shows exactly how to add or change each section, with copy‑paste templates.
 
+> ⚠️ **Using the admin panel?** When Supabase is set up, visitors see the content
+> saved in **`/admin`** (projects, experience, articles, testimonials,
+> certifications, education and site info). `portfolio.js` is then only the
+> backup, so make those edits in `/admin`. Skills, the nav/footer details and
+> GitHub descriptions still come from this file. See `docs/ADMIN.md`.
+
 ---
 
 ## 🚀 The 4-step flow (works for every section)
@@ -29,7 +35,7 @@ guide shows exactly how to add or change each section, with copy‑paste templat
 | I want to change…                        | Edit this block        |
 | ---------------------------------------- | ---------------------- |
 | Name, tagline, email, phone, socials, resume link | `personal`     |
-| Profile photo, bio paragraphs, quick facts, traits | `about`      |
+| Bio paragraphs, quick facts, traits | `about`      |
 | Hero stat numbers (Years, Users, etc.)   | `stats`                |
 | Skills (grouped by category)             | `skillCategories`      |
 | Projects                                 | `projects`             |
@@ -152,6 +158,9 @@ Find `export const testimonials = [`:
   },
 ```
 
+> Entries still named "Add a name" are hidden. The section appears once at least
+> one testimonial has a real name.
+
 ---
 
 ## ✏️ Update the SIMPLE stuff
@@ -172,8 +181,11 @@ Two easy options for any `image:` field:
 2. **Your own file:** drop the image in the **`public/`** folder and reference it
    as `"/my-photo.jpg"` (the leading slash means "the public folder").
 
-Your **resume** works the same way: put `resume.pdf` in `public/` and the
-Resume buttons already point to `/resume.pdf`.
+Your **resume** works the same way: replace `public/GOVIND_KUMAR.pdf`, keeping
+the same filename, and every Resume button uses the new file.
+
+Your **hero photo** is `public/profile.jpg`. Replace it with a square photo,
+ideally 800×800 or larger.
 
 ---
 

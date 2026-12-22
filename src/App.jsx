@@ -2,12 +2,11 @@ import React, { useState, lazy, Suspense } from "react";
 import {
   Github,
   Linkedin,
-  Mail,
   Menu,
   X,
   ArrowUp,
   FileText,
-  Command as CommandIcon,
+  Search,
   Home,
   User,
   Wrench,
@@ -20,12 +19,17 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+} from "framer-motion";
 
 import Hero from "./components/Hero.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import Logo from "./components/Logo.jsx";
 import Preloader from "./components/Preloader.jsx";
+import Footer from "./components/Footer.jsx";
 import SectionFallback from "./components/SectionFallback.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import { ToastProvider, useToast } from "./components/Toast.jsx";
@@ -46,14 +50,15 @@ import { useTheme } from "./hooks/useTheme.js";
 import { useActiveSection } from "./hooks/useActiveSection.js";
 import { personal } from "./data/portfolio.js";
 
+// `menuOnly` links are left out of the desktop bar.
 const navLinks = [
   { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Journey" },
-  { id: "qualifications", label: "Education" },
-  { id: "github", label: "GitHub" },
-  { id: "articles", label: "Articles" },
+  { id: "experience", label: "Experience" },
+  { id: "qualifications", label: "Education", menuOnly: true },
+  { id: "articles", label: "Writing" },
+  { id: "github", label: "GitHub", menuOnly: true },
   { id: "contact", label: "Contact" },
 ];
 
@@ -76,17 +81,18 @@ function AppInner() {
   const [showTop, setShowTop] = useState(false);
   const toast = useToast();
 
-  const activeSection = useActiveSection(navLinks.map((l) => l.id));
-
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const activeSection = useActiveSection([
+    "hero",
+    ...navLinks.map((l) => l.id),
+  ]);
 
   React.useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 500);
+    const onScroll = () => {
+      // Hidden near the end, where the footer has its own "Back to top".
+      const left =
+        document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      setShowTop(window.scrollY > 500 && left > 300);
+    };
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -142,7 +148,7 @@ function AppInner() {
       label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
       icon: theme === "dark" ? Sun : Moon,
       keywords: ["theme", "dark", "light", "appearance"],
-      perform: toggleTheme,
+      perform: () => toggleTheme(),
     },
     {
       id: "github",
@@ -161,22 +167,15 @@ function AppInner() {
   ];
 
   return (
-    <div className="relative min-h-screen surface">
-      {/* Branded loading screen */}
+    <div className="grain relative min-h-screen surface">
       <Preloader />
 
       {/* ⌘K command palette */}
       <CommandPalette commands={commands} />
 
-      {/* Slim scroll progress bar */}
-      <motion.div
-        style={{ scaleX: progress }}
-        className="fixed left-0 top-0 z-[60] h-0.5 w-full origin-left bg-[var(--accent)]"
-      />
-
       {/* Navigation */}
-      <nav className="fixed z-50 w-full border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-        <div className="container mx-auto px-4 py-4">
+      <nav className="fixed z-50 w-full border-b border-[var(--border)] glass">
+        <div className="wrap py-3.5">
           <div className="flex items-center justify-between">
             <button
               onClick={() => scrollTo("hero")}
@@ -186,24 +185,18 @@ function AppInner() {
             </button>
 
             {/* Desktop links */}
-            <div className="hidden items-center space-x-6 md:flex">
-              {navLinks.map((link) => (
+            <div className="hidden items-center gap-6 lg:flex">
+              {navLinks.filter((l) => !l.menuOnly).map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`relative text-sm font-medium transition-colors ${
+                  className={`relative py-1 text-sm font-medium transition-colors ${
                     activeSection === link.id
                       ? "text-[var(--accent)]"
                       : "text-[var(--text-muted)] hover:text-[var(--text)]"
                   }`}
                 >
                   {link.label}
-                  {activeSection === link.id && (
-                    <motion.span
-                      layoutId="activeNav"
-                      className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-[var(--accent)]"
-                    />
-                  )}
                 </button>
               ))}
 
@@ -215,24 +208,27 @@ function AppInner() {
                   )
                 }
                 aria-label="Open command palette"
-                className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="flex items-center gap-2 rounded-md border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                 title="Command palette (Ctrl/⌘ + K)"
               >
-                <CommandIcon size={13} /> K
+                <Search size={14} /> Search
+                <kbd className="rounded border border-[var(--border)] px-1 font-mono text-[10px]">
+                  Ctrl K
+                </kbd>
               </button>
 
               <a
                 href={personal.resumeUrl}
                 download="GOVIND_KUMAR.pdf"
-                className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
+                className="text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
               >
-                <FileText size={16} /> Resume
+                Resume
               </a>
               <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             </div>
 
             {/* Mobile controls */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               <button
                 onClick={() =>
                   window.dispatchEvent(
@@ -242,7 +238,7 @@ function AppInner() {
                 aria-label="Open command palette"
                 className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
               >
-                <CommandIcon size={18} />
+                <Search size={18} />
               </button>
               <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
               <button
@@ -264,9 +260,9 @@ function AppInner() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] md:hidden"
+              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] lg:hidden"
             >
-              <div className="container mx-auto flex flex-col px-4 py-4">
+              <div className="wrap flex flex-col py-4">
                 {navLinks.map((link) => (
                   <button
                     key={link.id}
@@ -298,13 +294,13 @@ function AppInner() {
         <Hero />
         {[
           About,
-          Skills,
           Projects,
+          Skills,
           Experience,
           Qualifications,
           Certifications,
-          GitHubActivity,
           Articles,
+          GitHubActivity,
           Testimonials,
           Contact,
         ].map((Section, i) => (
@@ -314,58 +310,18 @@ function AppInner() {
         ))}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border)] surface-subtle py-10">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <div className="flex flex-col items-center gap-2 md:items-start">
-              <Logo size={32} />
-              <p className="text-sm text-[var(--text-muted)]">
-                &copy; {new Date().getFullYear()} {personal.name}. All rights
-                reserved.
-              </p>
-            </div>
-            <div className="flex space-x-6">
-              <a
-                href={personal.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-              >
-                <Github size={22} />
-              </a>
-              <a
-                href={personal.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-              >
-                <Linkedin size={22} />
-              </a>
-              <a
-                href={`mailto:${personal.email}`}
-                aria-label="Email"
-                className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-              >
-                <Mail size={22} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer links={navLinks} onNavigate={scrollTo} />
 
       {/* Scroll to top */}
       <AnimatePresence>
         {showTop && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll to top"
-            className="btn-primary fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
+            className="btn-primary fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center xl:flex"
           >
             <ArrowUp size={20} />
           </motion.button>
@@ -377,9 +333,12 @@ function AppInner() {
 
 function App() {
   return (
-    <ToastProvider>
-      <AppInner />
-    </ToastProvider>
+    // "user" makes Framer Motion honour the OS reduced-motion setting.
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <AppInner />
+      </ToastProvider>
+    </MotionConfig>
   );
 }
 

@@ -8,7 +8,7 @@ const ThemeToggle = ({ theme, toggleTheme }) => {
     <button
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100 hover:text-[var(--accent)] dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-[var(--accent)]"
+      className="relative flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

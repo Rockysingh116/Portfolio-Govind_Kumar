@@ -1,13 +1,14 @@
 import React from "react";
-import { Quote, Star } from "lucide-react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
-import SectionHeading from "./SectionHeading.jsx";
+import Section from "./Section.jsx";
 import Carousel from "./Carousel.jsx";
 import BrandLogo from "./BrandLogo.jsx";
 import { testimonials as staticTestimonials } from "../data/portfolio.js";
 import { useContent } from "../hooks/useContent.js";
+
+// Starter entries ship with the name "Add a name". Never show those publicly;
+// the section appears by itself once a real name is filled in.
+const isReal = (t) => t.name?.trim() && !/^add a name$/i.test(t.name.trim());
 
 const initials = (name) =>
   (name || "")
@@ -18,27 +19,9 @@ const initials = (name) =>
     .toUpperCase();
 
 const TestimonialCard = ({ t }) => (
-  <motion.blockquote
-    className="card group relative flex h-full flex-col rounded-2xl p-7"
-    whileHover={{ y: -4 }}
+  <blockquote
+    className="card flex h-full flex-col p-7"
   >
-    <Quote
-      className="mb-4 text-[var(--accent)]"
-      size={26}
-      strokeWidth={2.5}
-    />
-
-    {/* Star rating */}
-    <div className="mb-3 flex gap-0.5">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          size={15}
-          className="fill-amber-400 text-amber-400"
-        />
-      ))}
-    </div>
-
     <p className="flex-1 leading-relaxed text-[var(--text)]">“{t.quote}”</p>
 
     <footer className="hairline mt-6 flex items-center gap-3 pt-5">
@@ -54,38 +37,25 @@ const TestimonialCard = ({ t }) => (
         <p className="text-sm text-[var(--text-muted)]">{t.title}</p>
       </div>
     </footer>
-  </motion.blockquote>
+  </blockquote>
 );
 
 const Testimonials = () => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-  const { data: testimonials } = useContent("testimonials", staticTestimonials);
+  const { data } = useContent("testimonials", staticTestimonials);
+  const testimonials = (data || []).filter(isReal);
 
-  if (!testimonials?.length) return null;
+  if (!testimonials.length) return null;
 
   return (
-    <section id="testimonials" className="relative surface py-24">
-      <div className="container mx-auto px-4">
-        <SectionHeading
-          inView={inView}
-          subtitle="Don't just take my word for it — here's what teammates and mentors say."
-        >
-          Testimonials
-        </SectionHeading>
-
-        <div ref={ref} className="mx-auto max-w-5xl">
-          <Carousel
-            items={testimonials}
-            getKey={(t, i) => `${t.name}-${i}`}
-            perView={{ base: 1, md: 2, lg: 2 }}
-            autoPlay
-            interval={6000}
-            ariaLabel="Testimonials carousel"
-            renderItem={(t) => <TestimonialCard t={t} />}
-          />
-        </div>
-      </div>
-    </section>
+    <Section id="testimonials" label="Testimonials" title="What people say.">
+      <Carousel
+        items={testimonials}
+        getKey={(t, i) => `${t.name}-${i}`}
+        perView={{ base: 1, md: 2, lg: 2 }}
+        ariaLabel="Testimonials carousel"
+        renderItem={(t) => <TestimonialCard t={t} />}
+      />
+    </Section>
   );
 };
 

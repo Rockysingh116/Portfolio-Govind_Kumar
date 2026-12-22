@@ -3,7 +3,7 @@ import React, { useState } from "react";
 /**
  * Shows a company/issuer brand logo, hotlinked from the logo.dev CDN by
  * domain. If the logo fails to load (missing entry, network/token issue),
- * it gracefully falls back to a gradient "lettermark" avatar so a card
+ * it gracefully falls back to a "lettermark" avatar so a card
  * never shows a broken image.
  *
  * Props:
@@ -51,10 +51,10 @@ const BrandLogo = ({ name, domain, size = 48, rounded = "rounded-xl" }) => {
     );
   }
 
-  // Gradient lettermark fallback.
+  // Lettermark fallback.
   return (
     <div
-      className={`flex items-center justify-center bg-[var(--accent)] font-bold text-white shadow-inner ${rounded}`}
+      className={`flex items-center justify-center bg-[var(--accent-soft)] font-semibold text-[var(--accent)] ${rounded}`}
       style={{ width: size, height: size, fontSize: size * 0.36 }}
       aria-label={name}
       title={name}

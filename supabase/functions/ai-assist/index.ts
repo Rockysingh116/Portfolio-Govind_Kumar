@@ -22,7 +22,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const GEMINI_MODEL = "gemini-1.5-flash";
+const GEMINI_MODEL = "gemini-flash-latest";
 const GEMINI_URL =
   `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
@@ -151,7 +151,8 @@ Deno.serve(async (req: Request) => {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           temperature: action === "grammar" ? 0.2 : 0.7,
-          maxOutputTokens: 800,
+          // Newer Flash models spend part of this budget on thinking.
+          maxOutputTokens: 4096,
         },
       }),
     });
