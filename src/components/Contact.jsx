@@ -68,7 +68,8 @@ const Contact = () => {
     }
 
     // Honeypot: bots fill hidden fields; humans don't.
-    if (e.target.botcheck?.value) return;
+    // A checkbox's .value is always "on", so test .checked instead.
+    if (e.target.botcheck?.checked) return;
 
     setStatus("sending");
     try {
